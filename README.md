@@ -1,6 +1,6 @@
 # Noir Detail
 
-Site institucional da Noir Detail, criado para apresentar serviços de limpeza detalhada e detailing premium ao domicílio para automóveis e motociclos.
+Site institucional da Noir Detail, criado para apresentar serviços de limpeza detalhada e detailing premium ao domicílio para automóveis e motociclos. (Feito para um cliente)
 
 ## Visão Geral
 
