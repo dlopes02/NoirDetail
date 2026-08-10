@@ -331,7 +331,7 @@ async function submitBooking(action) {
   if (!backendAvailable) {
     const fallbackUrl = action === "email" ? getMailLink(getContactText()) : getWhatsAppLink(getContactText());
     window.open(fallbackUrl, "_blank", "noopener");
-    setFormStatus(action === "email" ? "A abrir o cliente de email..." : "A abrir o WhatsApp...");
+    setFormStatus(action === "email" ? "A abrir o client do email..." : "A abrir o WhatsApp...");
     return;
   }
 
