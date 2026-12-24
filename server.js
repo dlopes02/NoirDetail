@@ -15,7 +15,7 @@ const turnstileSiteKey = String(process.env.TURNSTILE_SITE_KEY || "").trim();
 const turnstileSecretKey = String(process.env.TURNSTILE_SECRET_KEY || "").trim();
 const captchaEnabled = Boolean(turnstileSiteKey && turnstileSecretKey);
 const formLoadTimes = new Map();
-const allowedOrigins = String(process.env.ALLOWED_ORIGINS || "https://noirdetail.vercel.app,https://www.noirdetail.pt,http://localhost:3000,http://127.0.0.1:3000")
+const allowedOrigins = String(process.env.ALLOWED_ORIGINS || "https://www.noirdetail.pt,https://noirdetail.pt,http://localhost:3000,http://127.0.0.1:3000")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
@@ -122,7 +122,22 @@ function getFormKey(request) {
   return `${getClientIp(request)}:${request.get("user-agent") || "unknown"}`;
 }
 
+function pruneFormLoadTimes() {
+  const maxAgeMs = 60 * 60 * 1000;
+  const now = Date.now();
+
+  formLoadTimes.forEach((loadedAt, key) => {
+    if (now - loadedAt > maxAgeMs) {
+      formLoadTimes.delete(key);
+    }
+  });
+}
+
 function rememberFormLoad(request) {
+  if (formLoadTimes.size > 5000) {
+    pruneFormLoadTimes();
+  }
+
   formLoadTimes.set(getFormKey(request), Date.now());
 }
 
@@ -132,8 +147,11 @@ function hasHumanTiming(request) {
 
   if (!loadedAt) return false;
 
-  formLoadTimes.delete(key);
-  return Date.now() - loadedAt >= 2500;
+  if (Date.now() - loadedAt < 2500) return false;
+
+  // Exige novo intervalo mínimo entre submissões consecutivas da mesma sessão.
+  formLoadTimes.set(key, Date.now());
+  return true;
 }
 
 async function verifyTurnstile(token, ip) {
@@ -206,14 +224,33 @@ function createTransporter() {
   });
 }
 
-function buildMessage({ name, contact, message, action }) {
-  return [
-    `Nova marcação Noir Detail (${action}).`,
-    "",
-    `Nome: ${name}`,
-    `Contacto: ${contact}`,
-    `Mensagem: ${message}`,
-  ].join("\n");
+function buildMessage({
+  name,
+  contact,
+  message,
+  action,
+  vehicle,
+  vehicleModel,
+  location,
+  timeSlot,
+  service,
+  extras,
+  estimate,
+  duration,
+}) {
+  const lines = [`Nova marcação Noir Detail (${action}).`, "", `Nome: ${name}`, `Contacto: ${contact}`];
+
+  if (vehicle) lines.push(`Viatura: ${vehicle}`);
+  if (vehicleModel) lines.push(`Marca / Modelo: ${vehicleModel}`);
+  if (location) lines.push(`Localidade / Zona: ${location}`);
+  if (timeSlot) lines.push(`Preferência de horário: ${timeSlot}`);
+  if (service) lines.push(`Serviço: ${service}`);
+  if (extras) lines.push(`Extras: ${extras}`);
+  if (estimate) lines.push(`Estimativa indicativa: ${estimate} (sujeita a confirmação)`);
+  if (duration) lines.push(`Tempo estimado: ${duration}`);
+  if (message) lines.push(`Mensagem: ${message}`);
+
+  return lines.join("\n");
 }
 
 function looksLikeEmail(value) {
@@ -240,6 +277,14 @@ app.post("/api/contact", contactLimiter, async (request, response) => {
     const contact = cleanText(getBodyValue(request.body, "contact"), 120);
     const message = cleanText(getBodyValue(request.body, "message"), 800);
     const action = cleanText(getBodyValue(request.body, "action"), 20);
+    const vehicle = cleanText(getBodyValue(request.body, "vehicle"), 40);
+    const vehicleModel = cleanText(getBodyValue(request.body, "vehicleModel"), 80);
+    const location = cleanText(getBodyValue(request.body, "location"), 80);
+    const timeSlot = cleanText(getBodyValue(request.body, "timeSlot"), 40);
+    const service = cleanText(getBodyValue(request.body, "service"), 80);
+    const extras = cleanText(getBodyValue(request.body, "extras"), 240);
+    const estimate = cleanText(getBodyValue(request.body, "estimate"), 40);
+    const duration = cleanText(getBodyValue(request.body, "duration"), 40);
     const website = cleanText(getBodyValue(request.body, "website"), 120);
     const turnstileToken = cleanText(getBodyValue(request.body, "turnstileToken"), 3000);
 
@@ -247,7 +292,7 @@ app.post("/api/contact", contactLimiter, async (request, response) => {
       return response.status(400).json({ error: "Não foi possível enviar a marcação." });
     }
 
-    if (!name || !contact || !message || !["email", "whatsapp"].includes(action)) {
+    if (!name || !contact || (!message && !service) || !["email", "whatsapp"].includes(action)) {
       return response.status(400).json({ error: "Preenche todos os campos obrigatórios." });
     }
 
@@ -263,7 +308,20 @@ app.post("/api/contact", contactLimiter, async (request, response) => {
       }
     }
 
-    const text = buildMessage({ name, contact, message, action });
+    const text = buildMessage({
+      name,
+      contact,
+      message,
+      action,
+      vehicle,
+      vehicleModel,
+      location,
+      timeSlot,
+      service,
+      extras,
+      estimate,
+      duration,
+    });
 
     if (action === "whatsapp") {
       return response.json({

@@ -1,106 +1,154 @@
 # Noir Detail
 
-Site institucional da Noir Detail, criado para apresentar serviços de limpeza detalhada e detailing premium ao domicílio para automóveis e motociclos.
+Site institucional da Noir Detail (v3.0) para apresentar serviços de limpeza detalhada e detailing premium ao domicílio para automóveis e motociclos.
+
+- Repositório: [github.com/dlopes02/NoirDetail](https://github.com/dlopes02/NoirDetail)
+- Site: `https://noirdetail.pt`
 
 ## Visão Geral
 
-Este site é uma página simples, moderna e responsiva que permite:
+Página única, moderna e responsiva (360px a 1920px+ com container desktop expandido para `1560px`) que permite:
 
-- Apresentar a marca Noir Detail
-- Divulgar serviços de limpeza exterior, interior e motor
-- Mostrar a tabela de preços dos principais serviços
-- Explicar o processo de marcação de forma clara
-- Facilitar o contacto através de WhatsApp, Instagram e TikTok
-- Enviar pedidos de marcação diretamente pelo formulário
+- Apresentar a marca Noir Detail e as garantias do serviço ao domicílio
+- Explorar fichas técnicas interativas de Exterior, Interior e Motor com etapas incluídas e duração estimada
+- Consultar a tabela de preços e escolher um serviço diretamente nos cartões
+- Montar a marcação com estimativa indicativa de valor e tempo estimado em tempo real, marca/modelo, zona e preferência de horário
+- Esclarecer dúvidas numa secção de perguntas frequentes
+- Contactar por WhatsApp (incluindo acesso rápido flutuante), Email, Instagram e TikTok
 
 ## Tecnologias
 
-- **HTML5**: estrutura principal do site
-- **CSS3**: estilos, layout responsivo, animações e identidade visual
-- **JavaScript**: interatividade, menu mobile, animações ao scroll, destaque da navegação e submissão do formulário
-- **Node.js + Express**: backend para validação das marcações
-- **Cloudflare Turnstile**: CAPTCHA para proteção contra bots
+- **HTML5**: estrutura semântica do site
+- **CSS3**: Design System Dual-Surface com tokens em `:root`, container desktop de `1560px`, animações GPU (`transform`/`opacity`) e suporte a `prefers-reduced-motion`
+- **JavaScript (vanilla)**: barra de progresso de scroll, menu mobile, animações ao scroll, navegação ativa, cartões interativos, estimador de valor/duração, FAQ, toasts, cópia de contactos, botão flutuante WhatsApp e submissão do formulário
+- **Node.js + Express**: servidor local e backend de validação das marcações (`helmet`, `express-rate-limit`, `nodemailer`, `dotenv`)
+- **Cloudflare Turnstile**: CAPTCHA opcional contra bots (ativo quando as chaves estão definidas)
+
+Sem frameworks externos no frontend e sem dependência de plataformas de alojamento específicas.
 
 ## Estrutura do Projeto
 
 ```bash
 NoirDetail/
 ├── files/
-│   ├── fontes Maven Pro
+│   ├── MavenPro-*.ttf (fontes Maven Pro)
 │   ├── noir-detail-favicon.svg
 │   └── noir-detail-logo.svg
-├── server.js
 ├── index.html
 ├── style.css
 ├── script.js
+├── server.js
 ├── package.json
+├── package-lock.json
+├── .gitignore
 └── README.md
 ```
 
-## Como Abrir
+## Como Executar
 
-O projeto tem frontend e backend. Para correr localmente, é necessário ter Node.js instalado.
+### Localmente com Node.js (recomendado)
 
-Para visualizar:
+Requer Node.js instalado.
 
-1. Instalar dependências com `npm install`
-2. Iniciar o servidor com `npm start`
-3. Abrir `http://localhost:3000` no navegador
+1. Instalar dependências: `npm install`
+2. (Opcional) Criar um ficheiro `.env` com as variáveis descritas abaixo
+3. Iniciar o servidor: `npm start`
+4. Abrir `http://localhost:3000` no navegador
 
-## Funcionalidades
+### Abrir `index.html` diretamente (modo fallback)
 
-### Página Inicial
+Se o `index.html` for aberto sem servidor (`file://`), o site continua totalmente funcional: o formulário não usa backend nem CAPTCHA e abre diretamente o WhatsApp ou o Gmail Web com a mensagem completa (viatura, modelo, localidade, horário, serviço, extras, estimativa e tempo estimado).
 
-- Apresentação da marca Noir Detail
-- Chamada principal para marcação por WhatsApp
-- Botão para consultar a tabela de preços
-- Animação visual relacionada com lavagem e cuidado automóvel
+### Variáveis de Ambiente (`.env`)
+
+| Variável | Descrição | Por omissão |
+| --- | --- | --- |
+| `PORT` | Porta do servidor | `3000` |
+| `WHATSAPP_NUMBER` | Número de WhatsApp (formato internacional, sem `+`) | `351925070415` |
+| `CONTACT_EMAIL` | Email de destino das marcações | `dario@noirdetail.pt` |
+| `ALLOWED_ORIGINS` | Origens autorizadas (separadas por vírgulas) | `https://www.noirdetail.pt,https://noirdetail.pt,http://localhost:3000,http://127.0.0.1:3000` |
+| `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Chaves do Cloudflare Turnstile (CAPTCHA ativo quando ambas existem) | vazio |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE` | Envio de email via SMTP (opcional) | vazio |
+| `MAIL_FROM`, `MAIL_TO` | Remetente e destinatário do SMTP | `CONTACT_EMAIL` |
+
+Sem SMTP configurado, a opção Email devolve um link `mailto:` aberto diretamente sem criar um separador vazio no navegador.
+
+## Funcionalidades (v3.0)
+
+### Página Inicial & Barra de Progresso
+
+- Cabeçalho fixo com barra de progresso de leitura (`.scroll-progress`) animada via `transform: scaleX(...)`
+- Proposta de valor com 3 níveis de CTA: WhatsApp (primário), Email (secundário) e Ver preços (terciário)
+- Palco automóvel alargado em ecrãs `>= 1200px` (`max-width: 38rem`) com brilho de pintura e reflexo no chão
 - Destaque para serviços rápidos desde 30€
 
-### Serviços
+### Faixa de Garantias (`.trust-strip`)
 
-- Limpeza exterior
-- Limpeza interior
-- Limpeza de motor
-- Cartões informativos com descrição de cada serviço
+- Transição escura (`#121118`) entre o Hero e os Serviços com 4 pilares do serviço ao domicílio: **100% Ao Domicílio**, **Produtos Seguros**, **Auto, SUV & Moto** e **Pagamento no Final**
 
-### Tabela de Preços
+### Serviços Interativos (`#servicos`)
 
-- Pack Detail por 75€
-- Exterior por 30€
-- Interior por 45€
-- Manutenção regular por 35€
+- Fichas técnicas para **01 Exterior**, **02 Interior** e **03 Motor** com 3 etapas incluídas e badge de duração estimada (`~1h`, `~1h30–2h`, `~45 min`)
+- Ação rápida `Incluir na marcação` em cada cartão: seleciona `exterior` ou `interior` (ou ativa o extra `Limpeza de Motor`), faz scroll suave até `#contacts` e mostra toast de confirmação
+
+### Tabela de Preços Interativa
+
+- Pack Detail (75€), Exterior (30€), Interior (45€) e Manutenção Regular (35€)
+- Cada cartão tem um botão `Selecionar pack` / `Selecionar serviço` que sincroniza com o estimador e destaca o cartão ativo
+
+### Seletor Rápido + Estimador de Valor e Tempo (formulário)
+
+- **Botão "Limpar seleção"**: repõe viatura (`Automóvel`), serviço (`Outro / A combinar`), extras, preferência de horário (`Flexível`) e sincroniza a mensagem sem sobrescrever texto personalizado
+- **Viatura:** Automóvel (base), SUV / Carrinha (+10€, +30 min) e Motociclo (sob avaliação, desde 25€, com aviso contextual caso seja selecionado o serviço Interior)
+- **Serviço:** Pack Detail (`~3h15`), Exterior (`~1h`), Interior (`~1h45`), Manutenção Regular (`~1h15`) ou Outro / A combinar (`A confirmar`)
+- **Extras:** Limpeza de Motor (+20€, +45 min) e Remoção de pelos / sujidade intensa (+15€, +30 min)
+- **Detalhes práticos opcionais:** `Marca / Modelo da viatura`, `Localidade / Zona` e seletor compacto de `Preferência de horário` (`Flexível`, `Manhã`, `Tarde`, `Fim de semana`)
+- **Resumo em tempo real:** exibe lado a lado a estimativa indicativa e o tempo estimado (`tabular-nums`), incluindo todos os detalhes automaticamente no payload de `POST /api/contact` e na mensagem de fallback
 
 ### Processo
 
-- Envio de mensagem com a viatura e o serviço pretendido
-- Combinação do local, horário e necessidades específicas
-- Realização do serviço e entrega do acabamento final
+- Timeline de 3 passos (horizontal em desktop, vertical em mobile)
 
-### Contacto
+### Contacto e Redes Sociais
 
-- Formulário com nome, contacto e mensagem
-- Validação anti-spam com backend, rate limit, honeypot e CAPTCHA
-- Envio da mensagem por email via `mailto:` quando SMTP não estiver configurado
-- Abertura do WhatsApp apenas depois da validação do backend
-- Links para Instagram, TikTok e WhatsApp
+- Formulário com validação anti-spam: rate limit no cliente e no servidor, honeypot, tempo mínimo de preenchimento e CAPTCHA Turnstile (com `resetCaptcha()` também após redirecionamento bem-sucedido)
+- Painel com Instagram, TikTok e WhatsApp, e botões de cópia rápida (email e WhatsApp) com toast de confirmação
+
+### FAQ
+
+- Acordeão acessível (`aria-expanded` / `aria-controls`) com 6 perguntas sobre duração, requisitos no local, motociclos/SUVs, Manutenção Regular, pagamento e valores
+
+### Ações Rápidas de UX
+
+- Botão flutuante de WhatsApp (`.floating-whatsapp`, após `scrollY > 320`) com rate-limit client-side, posicionado acima de `.back-to-top` sem sobreposição com `.toast`
+- Botão "Voltar ao topo" após `scrollY > 520`
+- `Escape` fecha o dropdown de marcação e o menu mobile
+- O menu mobile fecha ao clicar fora ou ao passar para largura desktop (`> 1024px`)
+- `.cursor-glow` desativado em dispositivos táteis e com `prefers-reduced-motion`
 
 ## Design e Identidade Visual
 
-O site utiliza uma estética escura e premium, com destaque para tons de preto, cinzento, rosa e amarelo. A tipografia Maven Pro reforça uma aparência moderna, limpa e profissional.
+Estética **Dual-Surface** preservada a 100% (`Hero Escuro → Faixa de Garantias Escura → Serviços Claro → Preços Escuro → Processo Claro → Contacto Escuro → FAQ Claro → Footer Escuro`):
 
-Também foram adicionadas animações suaves, efeitos de brilho, navegação fixa e adaptação para dispositivos móveis, garantindo uma boa experiência em computador, tablet e telemóvel.
+- **Obsidiana** `#0E0E13`, `#15141B`, `#1F1D27`, `#17161E` e `#0C0C10` nas superfícies escuras
+- **Branco gloss** `#FDFFFC` e pérola `#F5F4F8` nas superfícies claras
+- **Rosa carmim** `#EE4266` (hover `#FF597B`, sobre claro `#C8244C`) como cor de assinatura e `#C8C5CC` como detalhe metálico
+- Container expandido para `1560px` (`--container-pad: clamp(1rem, 3vw, 2.75rem)`) mantendo limites confortáveis de leitura nos blocos de texto
+- Tipografia **Maven Pro** com `tabular-nums` em preços, durações e números
+- Menu mobile com `100dvh`, alvos de toque de `44px–48px` e suporte a `env(safe-area-inset-bottom)`
 
-## Estado do Projeto
+## Segurança
 
-Este projeto foi desenvolvido como site de apresentação da Noir Detail e pode continuar a ser atualizado com novos serviços, fotografias de trabalhos realizados, testemunhos de clientes e melhorias visuais.
+- `helmet` com Content Security Policy restritiva
+- `express-rate-limit` em `POST /api/contact` (5 pedidos / 10 minutos)
+- Verificação de origem (`ALLOWED_ORIGINS`), honeypot `website`, tempo mínimo de 2500ms e sanitização de todos os campos (`name`, `contact`, `vehicleModel`, `location`, `timeSlot`, `message`, `vehicle`, `service`, `extras`, `estimate`, `duration`)
 
 ## Links
 
 - [Instagram](https://www.instagram.com/noir.detail/)
 - [TikTok](https://www.tiktok.com/@noir.detail)
 - [WhatsApp](https://wa.me/351925070415)
-- Site: `https://noirdetail.pt`
+- [Repositório no GitHub](https://github.com/dlopes02/NoirDetail)
 
 ---
 

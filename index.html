@@ -2,7 +2,8 @@
 <html lang="pt">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E0E13" />
     <meta name="description" content="Limpeza detalhada de automóveis e motociclos ao domicílio. Interior, exterior e motor." />
     <meta property="og:title" content="Noir Detail" />
     <meta property="og:description" content="Detailing premium ao domicílio para automóveis e motociclos." />
@@ -18,230 +19,1025 @@
   <body>
     <div class="cursor-glow" aria-hidden="true"></div>
 
-    <header class="site-header" data-reveal>
-      <a class="brand" href="#top" aria-label="Noir Detail início">
-        <img class="brand-logo" src="files/noir-detail-logo.svg" alt="Noir Detail" />
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span></span>
-        <span></span>
-      </button>
-      <nav id="site-nav" class="site-nav" aria-label="Navegação principal">
-        <a href="#inicio">Início</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#prices">Preços</a>
-        <a href="#contacts">Contacto</a>
-        <div class="nav-booking">
-          <button class="nav-cta nav-booking-toggle" type="button" aria-expanded="false" aria-controls="booking-menu">
-            Marcar
-          </button>
-          <div id="booking-menu" class="booking-menu" aria-label="Opções de marcação">
-            <a href="https://wa.me/351925070415" target="_blank" rel="noopener" data-whatsapp-booking data-booking-link>Marcar por WhatsApp</a>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dario%40noirdetail.pt&su=Marca%C3%A7%C3%A3o%20Noir%20Detail&body=Ol%C3%A1%20Noir%20Detail%2C%20quero%20marcar%20um%20servi%C3%A7o." target="_blank" rel="noopener" data-email-booking data-booking-link>Marcar por Email</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Noir Detail início">
+          <img class="brand-logo" src="files/noir-detail-logo.svg" alt="Noir Detail" width="144" height="52" />
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Alternar menu de navegação" aria-expanded="false" aria-controls="site-nav">
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="site-nav" class="site-nav" aria-label="Navegação principal">
+          <a href="#inicio">Início</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#prices">Preços</a>
+          <a href="#contacts">Contacto</a>
+          <a href="#faq">FAQ</a>
+
+          <div class="nav-booking">
+            <button class="nav-cta nav-booking-toggle" type="button" aria-expanded="false" aria-controls="booking-menu">
+              <span>Marcar</span>
+              <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div id="booking-menu" class="booking-menu" aria-label="Opções de marcação">
+              <a href="https://wa.me/351925070415" target="_blank" rel="noopener" data-whatsapp-booking data-booking-link>
+                <span class="menu-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="menu-text">
+                  <strong>Marcar por WhatsApp</strong>
+                  <small>Resposta direta</small>
+                </span>
+              </a>
+
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dario%40noirdetail.pt&su=Marca%C3%A7%C3%A3o%20Noir%20Detail&body=Ol%C3%A1%20Noir%20Detail%2C%20quero%20marcar%20um%20servi%C3%A7o." target="_blank" rel="noopener" data-email-booking data-booking-link>
+                <span class="menu-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.75" />
+                    <path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="menu-text">
+                  <strong>Marcar por Email</strong>
+                  <small>dario@noirdetail.pt</small>
+                </span>
+              </a>
+            </div>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </div>
+      <div class="scroll-progress" aria-hidden="true"></div>
     </header>
 
     <main id="top">
       <section id="inicio" class="hero">
-        <div class="hero-bg" aria-hidden="true">
-          <img src="https://noirdetail.pt/assets/images/image01.jpg?v=e223cc21" alt="" />
-        </div>
-        <div class="hero-wash" aria-hidden="true">
-          <div class="wash-spray">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-          <div class="wash-car">
-            <div class="clean-sparkles">
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
+        <div class="hero-ambient" aria-hidden="true"></div>
+
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="eyebrow" data-reveal>Detailing ao domicílio</p>
+            <h1 data-reveal>noir <span>detail</span></h1>
+            <p class="hero-copy" data-reveal>
+              Limpeza detalhada de automóveis e motociclos com acabamento premium, interior cuidado e exterior com presença.
+            </p>
+            <div class="hero-actions" data-reveal>
+              <a class="btn primary" href="https://wa.me/351925070415" target="_blank" rel="noopener" data-whatsapp-booking data-booking-link>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Marcar por WhatsApp</span>
+              </a>
+
+              <a class="btn secondary" href="https://mail.google.com/mail/?view=cm&fs=1&to=dario%40noirdetail.pt&su=Marca%C3%A7%C3%A3o%20Noir%20Detail&body=Ol%C3%A1%20Noir%20Detail%2C%20quero%20marcar%20um%20servi%C3%A7o." target="_blank" rel="noopener" data-email-booking data-booking-link>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.75" />
+                  <path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Marcar por Email</span>
+              </a>
+
+              <a class="btn ghost" href="#prices">
+                <span>Ver preços</span>
+                <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
             </div>
-            <svg class="wash-car-logo" viewBox="0 0 704 256" focusable="false">
-              <g class="car-outline" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M88 126c-2-16 3-25 13-26 22-3 51-3 85-3 40-15 78-28 114-37 35-8 65-10 87-6 21 10 45 28 72 52 64-2 121-1 171 2 35 2 60 6 74 11" />
-                <path d="M186 97c37 0 67 2 88 8l154-5" />
-                <path d="M274 105l-11-34c30-7 60-11 91-12 10 0 18 2 26 7l67 49" />
-                <path d="M88 126c-8 0-12 2-12 7 0 4 5 9 15 15" />
-                <path d="M704 119l-10 38 26 3 9 6-58-1 6-41" />
-              </g>
-              <g class="car-wheels">
-                <g transform="translate(210 155)">
-                  <g class="car-wheel">
-                    <circle r="31" />
-                    <circle r="10" />
-                    <path d="M0-22v12M0 10v22M-22 0h12M10 0h22" />
+          </div>
+
+          <div class="hero-stage" data-reveal>
+            <div class="stage-topbar" aria-hidden="true">
+              <span class="stage-tag">
+                <span class="stage-dot"></span>
+                Studio Bay · 01
+              </span>
+              <span class="stage-spec">Auto &amp; Moto</span>
+            </div>
+
+            <div class="hero-wash" aria-hidden="true">
+              <div class="stage-light-bar"></div>
+              <div class="stage-blueprint">
+                <span class="bp-axis bp-axis-h"></span>
+                <span class="bp-axis bp-axis-v"></span>
+              </div>
+
+              <div class="wash-car">
+                <div class="stage-gloss-sweep"></div>
+                <div class="clean-sparkles">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+
+                <svg class="wash-car-logo" viewBox="0 0 704 256" focusable="false">
+                  <defs>
+                    <linearGradient id="hero-car-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#EE4266" stop-opacity="0.72" />
+                      <stop offset="48%" stop-color="#FF597B" stop-opacity="1" />
+                      <stop offset="100%" stop-color="#EE4266" stop-opacity="0.82" />
+                    </linearGradient>
+                    <linearGradient id="hero-gloss-highlight" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#FDFFFC" stop-opacity="0" />
+                      <stop offset="45%" stop-color="#FDFFFC" stop-opacity="0.75" />
+                      <stop offset="100%" stop-color="#FDFFFC" stop-opacity="0" />
+                    </linearGradient>
+                    <linearGradient id="hero-floor-line" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#FDFFFC" stop-opacity="0" />
+                      <stop offset="25%" stop-color="#C8C5CC" stop-opacity="0.32" />
+                      <stop offset="50%" stop-color="#EE4266" stop-opacity="0.65" />
+                      <stop offset="75%" stop-color="#C8C5CC" stop-opacity="0.32" />
+                      <stop offset="100%" stop-color="#FDFFFC" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+
+                  <g class="car-guides" fill="none" stroke="#C8C5CC" stroke-opacity="0.16" stroke-width="1">
+                    <line x1="60" y1="188" x2="660" y2="188" />
+                    <line x1="210" y1="112" x2="210" y2="206" stroke-dasharray="3 5" />
+                    <line x1="560" y1="112" x2="560" y2="206" stroke-dasharray="3 5" />
+                    <path d="M74 44h16M74 44v16M646 44h-16M646 44v16" stroke-opacity="0.34" />
                   </g>
-                </g>
-                <g transform="translate(560 155)">
-                  <g class="car-wheel">
-                    <circle r="31" />
-                    <circle r="10" />
-                    <path d="M0-22v12M0 10v22M-22 0h12M10 0h22" />
+
+                  <g class="car-outline" fill="none" stroke="url(#hero-car-stroke)" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M88 126c-2-16 3-25 13-26 22-3 51-3 85-3 40-15 78-28 114-37 35-8 65-10 87-6 21 10 45 28 72 52 64-2 121-1 171 2 35 2 60 6 74 11" />
+                    <path d="M186 97c37 0 67 2 88 8l154-5" />
+                    <path d="M274 105l-11-34c30-7 60-11 91-12 10 0 18 2 26 7l67 49" />
+                    <path d="M88 126c-8 0-12 2-12 7 0 4 5 9 15 15" />
+                    <path d="M704 119l-10 38 26 3 9 6-58-1 6-41" />
                   </g>
-                </g>
-              </g>
-            </svg>
+
+                  <path
+                    class="car-specular"
+                    d="M270 67c32-8 63-11 95-9 18 3 38 14 60 32"
+                    fill="none"
+                    stroke="url(#hero-gloss-highlight)"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  />
+
+                  <g class="car-wheels">
+                    <g transform="translate(210 155)">
+                      <g class="car-wheel">
+                        <circle class="wheel-tire" r="32" />
+                        <circle class="wheel-rim" r="22" />
+                        <circle class="wheel-hub" r="8" />
+                        <path class="wheel-spokes" d="M0-22v14M0 8v14M-22 0h14M8 0h14M-15.5-15.5l9.9 9.9M5.6 5.6l9.9 9.9M15.5-15.5l-9.9 9.9M-5.6 5.6l-9.9 9.9" />
+                      </g>
+                    </g>
+                    <g transform="translate(560 155)">
+                      <g class="car-wheel">
+                        <circle class="wheel-tire" r="32" />
+                        <circle class="wheel-rim" r="22" />
+                        <circle class="wheel-hub" r="8" />
+                        <path class="wheel-spokes" d="M0-22v14M0 8v14M-22 0h14M8 0h14M-15.5-15.5l9.9 9.9M5.6 5.6l9.9 9.9M15.5-15.5l-9.9 9.9M-5.6 5.6l-9.9 9.9" />
+                      </g>
+                    </g>
+                  </g>
+
+                  <line x1="68" y1="190" x2="656" y2="190" stroke="url(#hero-floor-line)" stroke-width="2" stroke-linecap="round" />
+                </svg>
+
+                <div class="stage-floor-reflection"></div>
+              </div>
+            </div>
+
+            <div class="hero-stat">
+              <div class="hero-stat-price">
+                <span>desde</span>
+                <strong>30€</strong>
+              </div>
+              <span class="hero-stat-divider" aria-hidden="true"></span>
+              <span class="hero-stat-note">serviços rápidos</span>
+            </div>
           </div>
         </div>
-        <div class="hero-content">
-          <p class="eyebrow" data-reveal>Detailing ao domicílio</p>
-          <h1 data-reveal>noir <span>detail</span></h1>
-          <p class="hero-copy" data-reveal>
-            Limpeza detalhada de automóveis e motociclos com acabamento premium, interior cuidado e exterior com presença.
-          </p>
-          <div class="hero-actions" data-reveal>
-            <a class="btn primary" href="https://wa.me/351925070415" target="_blank" rel="noopener" data-whatsapp-booking data-booking-link>Marcar por WhatsApp</a>
-            <a class="btn primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=dario%40noirdetail.pt&su=Marca%C3%A7%C3%A3o%20Noir%20Detail&body=Ol%C3%A1%20Noir%20Detail%2C%20quero%20marcar%20um%20servi%C3%A7o." target="_blank" rel="noopener" data-email-booking data-booking-link>Marcar por Email</a>
-            <a class="btn ghost" href="#prices">Ver preços</a>
-          </div>
-        </div>
-        <div class="hero-stat" data-reveal>
-          <span>desde</span>
-          <strong>30€</strong>
-          <span>serviços rápidos</span>
+      </section>
+
+      <section class="trust-strip" aria-label="Garantias do serviço ao domicílio">
+        <div class="container">
+          <ul class="trust-grid">
+            <li class="trust-item" data-reveal>
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 20.5s6.5-5.2 6.5-10.5a6.5 6.5 0 1 0-13 0c0 5.3 6.5 10.5 6.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                  <circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.7" />
+                </svg>
+              </span>
+              <div class="trust-copy">
+                <strong>100% Ao Domicílio</strong>
+                <span>Vamos onde a viatura estiver</span>
+              </div>
+            </li>
+
+            <li class="trust-item" data-reveal>
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3.5 5 6.3v5.1c0 4.5 3 8.1 7 9.6 4-1.5 7-5.1 7-9.6V6.3L12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                  <path d="m9.2 12 2 2 3.8-4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div class="trust-copy">
+                <strong>Produtos Seguros</strong>
+                <span>Fórmulas pH neutro e acabamento cuidado</span>
+              </div>
+            </li>
+
+            <li class="trust-item" data-reveal>
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4.5 14.5 6.2 9.4A2 2 0 0 1 8.1 8h7.8a2 2 0 0 1 1.9 1.4l1.7 5.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="3.5" y="14" width="17" height="4.5" rx="1.5" stroke="currentColor" stroke-width="1.7" />
+                  <circle cx="7.5" cy="16.25" r="0.9" fill="currentColor" />
+                  <circle cx="16.5" cy="16.25" r="0.9" fill="currentColor" />
+                </svg>
+              </span>
+              <div class="trust-copy">
+                <strong>Auto, SUV &amp; Moto</strong>
+                <span>Procedimento adaptado a cada viatura</span>
+              </div>
+            </li>
+
+            <li class="trust-item" data-reveal>
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3.5" y="6" width="17" height="12" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+                  <path d="M3.5 10h17M7.5 14.5h3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                </svg>
+              </span>
+              <div class="trust-copy">
+                <strong>Pagamento no Final</strong>
+                <span>Numerário ou MB Way após entrega</span>
+              </div>
+            </li>
+          </ul>
         </div>
       </section>
 
       <section id="servicos" class="section services">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">O que tratamos</p>
-          <h2>Limpeza pensada ao detalhe.</h2>
-        </div>
-        <div class="service-grid">
-          <article class="service-card" data-reveal>
-            <span>01</span>
-            <h3>Exterior</h3>
-            <p>Lavagem, descontaminação visual e acabamento limpo para realçar linhas, brilho e contraste.</p>
-          </article>
-          <article class="service-card" data-reveal>
-            <span>02</span>
-            <h3>Interior</h3>
-            <p>Aspiração, limpeza de superfícies e cuidado dos detalhes que fazem o habitáculo sentir-se novo.</p>
-          </article>
-          <article class="service-card" data-reveal>
-            <span>03</span>
-            <h3>Motor</h3>
-            <p>Intervenção controlada para zonas técnicas, com atenção ao acabamento e aos materiais.</p>
-          </article>
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">O que tratamos</p>
+            <h2>Limpeza pensada ao detalhe.</h2>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-card" data-reveal>
+              <div class="service-card-top">
+                <span class="tech-index">01</span>
+                <span class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5-2-5.5L4.5 11 10 9l2-5.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    <path d="M18.5 3.5v3M17 5h3M5.5 16.5v3M4 18h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </div>
+              <h3>Exterior</h3>
+              <p>Lavagem, descontaminação visual e acabamento limpo para realçar linhas, brilho e contraste.</p>
+              <ul class="service-steps">
+                <li>Pré-lavagem e lavagem manual segura</li>
+                <li>Limpeza de jantes e cavas</li>
+                <li>Secagem e realce de brilho</li>
+              </ul>
+              <div class="service-card-footer">
+                <span class="service-duration">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M8 4.8V8l2.2 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>~1h</span>
+                </span>
+                <button class="service-action-btn" type="button" data-select-service data-service-id="exterior" data-toast="Exterior selecionado no formulário" aria-pressed="false">
+                  <span>Incluir na marcação</span>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8h9m0 0-3.2-3.2M12.5 8l-3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="service-card" data-reveal>
+              <div class="service-card-top">
+                <span class="tech-index">02</span>
+                <span class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6" />
+                    <circle cx="12" cy="12" r="2.2" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M4.2 10.5h5.7M14.1 10.5h5.7M12 14.2v6.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </div>
+              <h3>Interior</h3>
+              <p>Aspiração, limpeza de superfícies e cuidado dos detalhes que fazem o habitáculo sentir-se novo.</p>
+              <ul class="service-steps">
+                <li>Aspiração profunda de bancos e alcatifas</li>
+                <li>Limpeza de tablier, consolas e plásticos</li>
+                <li>Vidros interiores e detalhes finais</li>
+              </ul>
+              <div class="service-card-footer">
+                <span class="service-duration">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M8 4.8V8l2.2 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>~1h30–2h</span>
+                </span>
+                <button class="service-action-btn" type="button" data-select-service data-service-id="interior" data-toast="Interior selecionado no formulário" aria-pressed="false">
+                  <span>Incluir na marcação</span>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8h9m0 0-3.2-3.2M12.5 8l-3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="service-card" data-reveal>
+              <div class="service-card-top">
+                <span class="tech-index">03</span>
+                <span class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M7 7h8l2 2h3v7h-3l-2 2H8l-2-2H4v-5h2l1-4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    <path d="M9.5 4.5h4M11.5 4.5V7M20 11h1.5v3H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+              <h3>Motor</h3>
+              <p>Intervenção controlada para zonas técnicas, com atenção ao acabamento e aos materiais.</p>
+              <ul class="service-steps">
+                <li>Desengorduramento controlado</li>
+                <li>Proteção de zonas sensíveis</li>
+                <li>Condicionamento limpo de plásticos</li>
+              </ul>
+              <div class="service-card-footer">
+                <span class="service-duration">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M8 4.8V8l2.2 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>~45 min</span>
+                </span>
+                <button class="service-action-btn" type="button" data-select-extra="motor" data-toast="Extra Limpeza de Motor adicionado à marcação" aria-pressed="false">
+                  <span>Incluir na marcação</span>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8h9m0 0-3.2-3.2M12.5 8l-3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
       <section id="prices" class="section prices">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">Tabela de Preços</p>
-          <h2>Escolhe o nível de cuidado.</h2>
-        </div>
-        <div class="price-grid">
-          <article class="price-card featured" data-reveal id="pack-detail">
-            <div>
-              <p>Pack Detail</p>
-              <strong>75€</strong>
-            </div>
-            <ul>
-              <li>Exterior completo</li>
-              <li>Interior completo</li>
-              <li>Acabamento premium</li>
-            </ul>
-          </article>
-          <article class="price-card" data-reveal>
-            <div>
-              <p>Exterior</p>
-              <strong>30€</strong>
-            </div>
-            <ul>
-              <li>Lavagem exterior</li>
-              <li>Acabamento visual</li>
-            </ul>
-          </article>
-          <article class="price-card" data-reveal>
-            <div>
-              <p>Interior</p>
-              <strong>45€</strong>
-            </div>
-            <ul>
-              <li>Aspiração detalhada</li>
-              <li>Limpeza de superfícies</li>
-            </ul>
-          </article>
-          <article class="price-card compact" data-reveal>
-            <div>
-              <p>Manutenção Regular</p>
-              <strong>35€</strong>
-            </div>
-            <ul>
-              <li>Exterior 20€</li>
-              <li>Interior 20€</li>
-            </ul>
-          </article>
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Tabela de Preços</p>
+            <h2>Escolhe o nível de cuidado.</h2>
+          </div>
+
+          <div class="price-grid">
+            <article class="price-card featured" data-reveal id="pack-detail">
+              <div class="price-card-header">
+                <div class="price-title-row">
+                  <p>Pack Detail</p>
+                  <span class="price-badge">Mais Escolhido</span>
+                </div>
+                <strong>75€</strong>
+              </div>
+              <ul class="price-list">
+                <li>
+                  <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="m3.5 8.5 3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Exterior completo</span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="m3.5 8.5 3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Interior completo</span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="m3.5 8.5 3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Acabamento premium</span>
+                </li>
+              </ul>
+              <button class="btn-select" type="button" data-select-service data-service-id="pack-detail" data-toast="Pack Detail selecionado no formulário" aria-pressed="false">
+                <span class="btn-select-label">Selecionar pack<span class="sr-only"> Pack Detail</span></span>
+                <svg class="select-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 3v10m0 0-3.5-3.5M8 13l3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <svg class="select-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="m3.5 8.5 3 3 6-6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </article>
+
+            <article class="price-card" data-reveal>
+              <div class="price-card-header">
+                <div class="price-title-row">
+                  <p>Exterior</p>
+                </div>
+                <strong>30€</strong>
+              </div>
+              <ul class="price-list">
+                <li>
+                  <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="m3.5 8.5 3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Lavagem exterior</span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="m3.5 8.5 3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Acabamento visual</span>
+                </li>
+              </ul>
+              <button class="btn-select" type="button" data-select-service data-service-id="exterior" data-toast="Exterior selecionado no formulário" aria-pressed="false">
+                <span class="btn-select-label">Selecionar serviço<span class="sr-only"> Exterior</span></span>
+                <svg class="select-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 3v10m0 0-3.5-3.5M8 13l3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <svg class="select-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="m3.5 8.5 3 3 6-6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </article>
+
+            <article class="price-card" data-reveal>
+              <div class="price-card-header">
+                <div class="price-title-row">
+                  <p>Interior</p>
+                </div>
+                <strong>45€</strong>
+              </div>
+              <ul class="price-list">
+                <li>
+                  <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="m3.5 8.5 3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Aspiração detalhada</span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="m3.5 8.5 3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Limpeza de superfícies</span>
+                </li>
+              </ul>
+              <button class="btn-select" type="button" data-select-service data-service-id="interior" data-toast="Interior selecionado no formulário" aria-pressed="false">
+                <span class="btn-select-label">Selecionar serviço<span class="sr-only"> Interior</span></span>
+                <svg class="select-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 3v10m0 0-3.5-3.5M8 13l3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <svg class="select-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="m3.5 8.5 3 3 6-6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </article>
+
+            <article class="price-card compact" data-reveal>
+              <div class="price-card-header">
+                <div class="price-title-row">
+                  <p>Manutenção Regular</p>
+                </div>
+                <strong>35€</strong>
+              </div>
+              <ul class="price-list">
+                <li>
+                  <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="m3.5 8.5 3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Exterior <strong class="inline-price">20€</strong></span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="m3.5 8.5 3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Interior <strong class="inline-price">20€</strong></span>
+                </li>
+              </ul>
+              <button class="btn-select" type="button" data-select-service data-service-id="manutencao" data-toast="Manutenção Regular selecionada no formulário" aria-pressed="false">
+                <span class="btn-select-label">Selecionar serviço<span class="sr-only"> Manutenção Regular</span></span>
+                <svg class="select-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 3v10m0 0-3.5-3.5M8 13l3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <svg class="select-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="m3.5 8.5 3 3 6-6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </article>
+          </div>
         </div>
       </section>
 
       <section class="section process">
-        <div class="process-copy" data-reveal>
-          <p class="eyebrow">Fluxo simples</p>
-          <h2>Marca, prepara a viatura, recebe o resultado.</h2>
+        <div class="container">
+          <div class="process-copy section-head" data-reveal>
+            <p class="eyebrow">Fluxo simples</p>
+            <h2>Marca, prepara a viatura, recebe o resultado.</h2>
+          </div>
+
+          <ol class="steps">
+            <li data-reveal>
+              <span class="step-badge">01</span>
+              <p>Envia mensagem com a viatura e o serviço pretendido.</p>
+            </li>
+            <li data-reveal>
+              <span class="step-badge">02</span>
+              <p>Combinamos local, horário e necessidades específicas.</p>
+            </li>
+            <li data-reveal>
+              <span class="step-badge">03</span>
+              <p>Tratamos dos detalhes e entregamos o acabamento final.</p>
+            </li>
+          </ol>
         </div>
-        <ol class="steps">
-          <li data-reveal><span>01</span>Envia mensagem com a viatura e o serviço pretendido.</li>
-          <li data-reveal><span>02</span>Combinamos local, horário e necessidades específicas.</li>
-          <li data-reveal><span>03</span>Tratamos dos detalhes e entregamos o acabamento final.</li>
-        </ol>
       </section>
 
       <section id="contacts" class="section contact">
-        <div class="contact-panel" data-reveal>
-          <p class="eyebrow">Contacto</p>
-          <h2>Vamos tratar do teu próximo detalhe.</h2>
-          <form class="contact-form">
-            <label>
-              <span>Nome</span>
-              <input name="name" type="text" autocomplete="name" required />
-            </label>
-            <label>
-              <span>Telemóvel ou Email</span>
-              <input name="contact" type="text" autocomplete="email" required />
-            </label>
-            <label class="bot-field" aria-hidden="true">
-              <span>Website</span>
-              <input name="website" type="text" tabindex="-1" autocomplete="off" />
-            </label>
-            <label>
-              <span>Mensagem</span>
-              <textarea name="message" rows="4">Quero marcar um serviço noir detail.</textarea>
-            </label>
-            <div class="turnstile-box" data-turnstile-box hidden></div>
-            <div class="form-actions">
-              <button class="btn primary" type="submit" data-form-action="whatsapp">Enviar pelo WhatsApp</button>
-              <button class="btn ghost email-submit" type="button" data-form-action="email">Enviar por Email</button>
+        <div class="container contact-grid">
+          <div class="contact-panel" data-reveal>
+            <p class="eyebrow">Contacto</p>
+            <h2>Vamos tratar do teu próximo detalhe.</h2>
+
+            <form class="contact-form">
+              <div class="estimator">
+                <div class="form-step-bar">
+                  <p class="form-step"><span class="form-step-num">01</span> Monta a tua marcação</p>
+                  <button class="estimator-reset" type="button" data-estimator-reset>Limpar seleção</button>
+                </div>
+
+                <fieldset class="chip-group">
+                  <legend>Tipo de viatura</legend>
+                  <div class="chip-row chip-row--vehicle">
+                    <label class="chip">
+                      <input class="chip-input" type="radio" name="vehicle-type" value="auto" data-label="Automóvel" data-adjust="0" data-duration-adjust="0" data-phrase="o meu automóvel" checked />
+                      <span class="chip-body">
+                        <span class="chip-text">
+                          <span class="chip-title">Automóvel</span>
+                          <span class="chip-hint">Base · +0€</span>
+                        </span>
+                        <span class="chip-mark chip-mark--radio" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <label class="chip">
+                      <input class="chip-input" type="radio" name="vehicle-type" value="suv" data-label="SUV / Carrinha" data-adjust="10" data-duration-adjust="30" data-phrase="a minha SUV / carrinha" />
+                      <span class="chip-body">
+                        <span class="chip-text">
+                          <span class="chip-title">SUV / Carrinha</span>
+                          <span class="chip-hint">Ajuste de dimensão · +10€</span>
+                        </span>
+                        <span class="chip-mark chip-mark--radio" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <label class="chip">
+                      <input class="chip-input" type="radio" name="vehicle-type" value="moto" data-label="Motociclo" data-adjust="0" data-duration-adjust="0" data-from="25" data-phrase="o meu motociclo" />
+                      <span class="chip-body">
+                        <span class="chip-text">
+                          <span class="chip-title">Motociclo</span>
+                          <span class="chip-hint">Sob avaliação · desde 25€</span>
+                        </span>
+                        <span class="chip-mark chip-mark--radio" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="chip-group">
+                  <legend>Serviço pretendido</legend>
+                  <div class="chip-row chip-row--service">
+                    <label class="chip">
+                      <input class="chip-input" type="radio" name="service-pick" value="pack-detail" data-label="Pack Detail" data-price="75" data-duration="195" data-phrase="o Pack Detail" />
+                      <span class="chip-body">
+                        <span class="chip-text">
+                          <span class="chip-title">Pack Detail</span>
+                          <span class="chip-hint">75€ · ~3h15</span>
+                        </span>
+                        <span class="chip-mark chip-mark--radio" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <label class="chip">
+                      <input class="chip-input" type="radio" name="service-pick" value="exterior" data-label="Exterior" data-price="30" data-duration="60" data-phrase="a limpeza Exterior" />
+                      <span class="chip-body">
+                        <span class="chip-text">
+                          <span class="chip-title">Exterior</span>
+                          <span class="chip-hint">30€ · ~1h</span>
+                        </span>
+                        <span class="chip-mark chip-mark--radio" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <label class="chip">
+                      <input class="chip-input" type="radio" name="service-pick" value="interior" data-label="Interior" data-price="45" data-duration="105" data-phrase="a limpeza Interior" />
+                      <span class="chip-body">
+                        <span class="chip-text">
+                          <span class="chip-title">Interior</span>
+                          <span class="chip-hint">45€ · ~1h45</span>
+                        </span>
+                        <span class="chip-mark chip-mark--radio" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <label class="chip">
+                      <input class="chip-input" type="radio" name="service-pick" value="manutencao" data-label="Manutenção Regular" data-price="35" data-duration="75" data-phrase="a Manutenção Regular" />
+                      <span class="chip-body">
+                        <span class="chip-text">
+                          <span class="chip-title">Manutenção Regular</span>
+                          <span class="chip-hint">35€ · ~1h15</span>
+                        </span>
+                        <span class="chip-mark chip-mark--radio" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <label class="chip">
+                      <input class="chip-input" type="radio" name="service-pick" value="outro" data-label="Outro / A combinar" data-phrase="um serviço noir detail" checked />
+                      <span class="chip-body">
+                        <span class="chip-text">
+                          <span class="chip-title">Outro / A combinar</span>
+                          <span class="chip-hint">Valor a combinar</span>
+                        </span>
+                        <span class="chip-mark chip-mark--radio" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="chip-group">
+                  <legend>Extras opcionais</legend>
+                  <div class="chip-row chip-row--extras">
+                    <label class="chip">
+                      <input class="chip-input" type="checkbox" name="extra" value="motor" data-label="Limpeza de Motor" data-price="20" data-duration="45" data-phrase="limpeza de motor" />
+                      <span class="chip-body">
+                        <span class="chip-text">
+                          <span class="chip-title">Limpeza de Motor</span>
+                          <span class="chip-hint">+20€ · +45 min</span>
+                        </span>
+                        <span class="chip-mark chip-mark--check" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                    <label class="chip">
+                      <input class="chip-input" type="checkbox" name="extra" value="pelos" data-label="Remoção de pelos / sujidade intensa" data-price="15" data-duration="30" data-phrase="remoção de pelos / sujidade intensa" />
+                      <span class="chip-body">
+                        <span class="chip-text">
+                          <span class="chip-title">Pelos / sujidade intensa</span>
+                          <span class="chip-hint">+15€ · +30 min</span>
+                        </span>
+                        <span class="chip-mark chip-mark--check" aria-hidden="true"></span>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="booking-summary" aria-live="polite">
+                  <div class="summary-main">
+                    <span class="summary-label">Resumo selecionado</span>
+                    <p class="summary-text" data-summary-text>Automóvel · Outro / A combinar</p>
+                  </div>
+                  <div class="summary-metrics">
+                    <div class="summary-estimate">
+                      <span class="summary-label">Estimativa indicativa</span>
+                      <strong data-summary-estimate>A combinar</strong>
+                    </div>
+                    <div class="summary-duration">
+                      <span class="summary-label">Tempo estimado</span>
+                      <strong data-summary-duration>A confirmar</strong>
+                    </div>
+                  </div>
+                  <p class="summary-note">Valor e tempo indicativos · sujeitos a confirmação conforme estado da viatura</p>
+                </div>
+              </div>
+
+              <p class="form-step"><span class="form-step-num">02</span> Os teus dados</p>
+
+              <div class="form-row">
+                <label class="field">
+                  <span>Nome</span>
+                  <input name="name" type="text" autocomplete="name" placeholder="O teu nome" required />
+                </label>
+                <label class="field">
+                  <span>Telemóvel ou Email</span>
+                  <input name="contact" type="text" autocomplete="email" placeholder="912 345 678 ou email" required />
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label class="field">
+                  <span>Marca / Modelo da viatura <small class="field-optional">opcional</small></span>
+                  <input name="vehicleModel" type="text" autocomplete="off" maxlength="80" placeholder="Ex.: VW Golf, BMW X1, Yamaha MT-07" />
+                </label>
+                <label class="field">
+                  <span>Localidade / Zona <small class="field-optional">opcional</small></span>
+                  <input name="location" type="text" autocomplete="address-level2" maxlength="80" placeholder="Ex.: Lisboa, Loures, Cascais" />
+                </label>
+              </div>
+
+              <fieldset class="chip-group chip-group--compact">
+                <legend>Preferência de horário <small class="field-optional">opcional</small></legend>
+                <div class="chip-row chip-row--timeslot">
+                  <label class="chip chip--compact">
+                    <input class="chip-input" type="radio" name="timeSlot" value="Flexível" checked />
+                    <span class="chip-body">
+                      <span class="chip-title">Flexível</span>
+                      <span class="chip-mark chip-mark--radio" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                  <label class="chip chip--compact">
+                    <input class="chip-input" type="radio" name="timeSlot" value="Manhã" />
+                    <span class="chip-body">
+                      <span class="chip-title">Manhã</span>
+                      <span class="chip-mark chip-mark--radio" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                  <label class="chip chip--compact">
+                    <input class="chip-input" type="radio" name="timeSlot" value="Tarde" />
+                    <span class="chip-body">
+                      <span class="chip-title">Tarde</span>
+                      <span class="chip-mark chip-mark--radio" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                  <label class="chip chip--compact">
+                    <input class="chip-input" type="radio" name="timeSlot" value="Fim de semana" />
+                    <span class="chip-body">
+                      <span class="chip-title">Fim de semana</span>
+                      <span class="chip-mark chip-mark--radio" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <label class="bot-field" aria-hidden="true">
+                <span>Website</span>
+                <input name="website" type="text" tabindex="-1" autocomplete="off" />
+              </label>
+
+              <label class="field">
+                <span>Mensagem</span>
+                <textarea name="message" rows="4">Quero marcar um serviço noir detail.</textarea>
+              </label>
+
+              <div class="turnstile-box" data-turnstile-box hidden></div>
+
+              <div class="form-actions">
+                <button class="btn primary" type="submit" data-form-action="whatsapp">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Enviar pelo WhatsApp</span>
+                </button>
+
+                <button class="btn secondary email-submit" type="button" data-form-action="email">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.75" />
+                    <path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Enviar por Email</span>
+                </button>
+              </div>
+
+              <p class="form-status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <aside class="social-panel" data-reveal aria-label="Redes sociais e canais diretos">
+            <div class="social-head">
+              <p class="eyebrow">Canais diretos</p>
+              <h3>Acompanha os resultados.</h3>
+              <p>Trabalhos recentes, antes e depois, e marcação direta pelas nossas plataformas.</p>
             </div>
-            <p class="form-status" aria-live="polite"></p>
-          </form>
+
+            <div class="social-links">
+              <a class="social-link" href="https://www.instagram.com/noir.detail/" target="_blank" rel="noopener">
+                <span class="social-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7" />
+                    <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
+                    <circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="social-meta">
+                  <strong>Instagram</strong>
+                  <span>@noir.detail</span>
+                </span>
+                <svg class="social-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+
+              <a class="social-link" href="https://www.tiktok.com/@noir.detail" target="_blank" rel="noopener">
+                <span class="social-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M14.5 4v10.2a3.7 3.7 0 1 1-2.8-3.6V13a1.4 1.4 0 1 0 1.1 1.4V4h1.7c.4 1.9 1.9 3.3 3.8 3.6v2.2a6.1 6.1 0 0 1-3.8-1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="social-meta">
+                  <strong>TikTok</strong>
+                  <span>@noir.detail</span>
+                </span>
+                <svg class="social-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+
+              <a class="social-link" href="https://wa.me/351925070415" target="_blank" rel="noopener">
+                <span class="social-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="social-meta">
+                  <strong>WhatsApp</strong>
+                  <span>+351 925 070 415</span>
+                </span>
+                <svg class="social-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="quick-copy">
+              <p class="quick-copy-title">Copiar contacto</p>
+
+              <div class="copy-item">
+                <div class="copy-meta">
+                  <span>Email</span>
+                  <strong>dario@noirdetail.pt</strong>
+                </div>
+                <button class="copy-btn" type="button" data-copy="dario@noirdetail.pt" data-copy-toast="Email copiado" aria-label="Copiar email dario@noirdetail.pt">
+                  <svg class="icon-copy" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <svg class="icon-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="copy-item">
+                <div class="copy-meta">
+                  <span>WhatsApp</span>
+                  <strong>+351 925 070 415</strong>
+                </div>
+                <button class="copy-btn" type="button" data-copy="+351 925 070 415" data-copy-toast="Número de WhatsApp copiado" aria-label="Copiar número de WhatsApp +351 925 070 415">
+                  <svg class="icon-copy" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <svg class="icon-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </aside>
         </div>
-        <div class="social-panel" data-reveal>
-          <a href="https://www.instagram.com/noir.detail/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.tiktok.com/@noir.detail" target="_blank" rel="noopener">TikTok</a>
-          <a href="https://wa.me/351925070415" target="_blank" rel="noopener">WhatsApp</a>
+      </section>
+
+      <section id="faq" class="section faq">
+        <div class="container faq-grid">
+          <div class="faq-intro section-head" data-reveal>
+            <p class="eyebrow">Perguntas frequentes</p>
+            <h2>Tudo o que precisas de saber antes de marcar.</h2>
+            <p class="faq-lead">Não encontras a resposta? Fala connosco por WhatsApp ou Email — respondemos o mais depressa possível.</p>
+          </div>
+
+          <div class="faq-list" data-reveal>
+            <div class="faq-item is-open">
+              <h3 class="faq-heading">
+                <button class="faq-trigger" type="button" id="faq-trigger-1" aria-expanded="true" aria-controls="faq-panel-1">
+                  <span class="faq-question">Quanto tempo demora cada serviço?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-trigger-1">
+                <div class="faq-panel-inner">
+                  <p>O Exterior demora cerca de 1h, o Interior entre 1h30 e 2h e o Pack Detail entre 3h e 3h30. Os tempos variam consoante o estado da viatura.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3 class="faq-heading">
+                <button class="faq-trigger" type="button" id="faq-trigger-2" aria-expanded="false" aria-controls="faq-panel-2">
+                  <span class="faq-question">O que é necessário no local para o serviço ao domicílio?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-trigger-2">
+                <div class="faq-panel-inner">
+                  <p>Basta um espaço seguro para estacionar e trabalhar à volta da viatura. Se for necessário, combinamos antecipadamente o acesso a um ponto de água ou de eletricidade.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3 class="faq-heading">
+                <button class="faq-trigger" type="button" id="faq-trigger-3" aria-expanded="false" aria-controls="faq-panel-3">
+                  <span class="faq-question">Trabalham também em motociclos e SUVs/carrinhas?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-trigger-3">
+                <div class="faq-panel-inner">
+                  <p>Sim. Adaptamos os produtos e o tempo de intervenção a automóveis, SUVs/carrinhas e motociclos.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3 class="faq-heading">
+                <button class="faq-trigger" type="button" id="faq-trigger-4" aria-expanded="false" aria-controls="faq-panel-4">
+                  <span class="faq-question">Como funciona a Manutenção Regular (35€)?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-trigger-4">
+                <div class="faq-panel-inner">
+                  <p>Foi pensada para viaturas que já foram detalhadas anteriormente e precisam de manter o acabamento. Também está disponível em separado: Exterior por 20€ ou Interior por 20€.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3 class="faq-heading">
+                <button class="faq-trigger" type="button" id="faq-trigger-5" aria-expanded="false" aria-controls="faq-panel-5">
+                  <span class="faq-question">Quais são os métodos de pagamento e como confirmo a marcação?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-trigger-5">
+                <div class="faq-panel-inner">
+                  <p>A marcação é confirmada por WhatsApp ou Email depois de acertarmos o local e o horário. O pagamento é feito no final do serviço, em numerário ou MB Way.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3 class="faq-heading">
+                <button class="faq-trigger" type="button" id="faq-trigger-6" aria-expanded="false" aria-controls="faq-panel-6">
+                  <span class="faq-question">Os valores apresentados são fixos?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-6" role="region" aria-labelledby="faq-trigger-6">
+                <div class="faq-panel-inner">
+                  <p>São valores base de referência. Em casos de sujidade extrema, pelos de animais ou nódoas profundas, avisamos sempre e combinamos o valor antes de iniciar.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>
-        <span>2026@ noir detail. Todos os direitos reservados.</span>
-        <br></br>
-        <span>@Dário Lopes.</span>
-      </p>
+      <div class="container footer-inner">
+        <p class="footer-copy">2026@ noir detail. Todos os direitos reservados.</p>
+        <p class="footer-credit">@Dário Lopes.</p>
+      </div>
     </footer>
+
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <span class="toast-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none">
+          <path d="m3.5 8.5 3 3 6-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="toast-message"></span>
+    </div>
+
+    <a
+      class="floating-whatsapp"
+      href="https://wa.me/351925070415"
+      target="_blank"
+      rel="noopener"
+      data-whatsapp-booking
+      data-booking-link
+      aria-label="Falar pelo WhatsApp"
+      title="Falar pelo WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+
+    <button class="back-to-top" type="button" aria-label="Voltar ao topo">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
   </body>
 </html>

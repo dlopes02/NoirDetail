@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-  <title>Noir Detail</title>
-  <circle cx="64" cy="64" r="62" fill="#000000" />
-  <circle cx="64" cy="64" r="59" fill="none" stroke="#ee3d8d" stroke-width="6" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="favicon-title">
+  <title id="favicon-title">Noir Detail</title>
+  <circle cx="64" cy="64" r="62" fill="#030301" />
+  <circle cx="64" cy="64" r="57.5" fill="none" stroke="#EE4266" stroke-width="5" />
+  <circle cx="64" cy="64" r="50.5" fill="none" stroke="#FDFFFC" stroke-opacity="0.14" stroke-width="1.5" />
   <text
     x="64"
-    y="86"
-    fill="#f2f3f5"
-    font-family="Maven Pro, Arial Black, Arial, sans-serif"
-    font-size="62"
+    y="85"
+    fill="#FDFFFC"
+    font-family="Maven Pro, system-ui, -apple-system, sans-serif"
+    font-size="60"
     font-weight="900"
     text-anchor="middle"
     letter-spacing="-2"
   >ND</text>
+  <rect x="44" y="96" width="40" height="3.5" rx="1.75" fill="#EE4266" />
 </svg>
