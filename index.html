@@ -220,6 +220,19 @@
                         <stop offset="0%" stop-color="#030301" stop-opacity="0.72" />
                         <stop offset="100%" stop-color="#030301" stop-opacity="0" />
                       </radialGradient>
+                      <linearGradient id="hero-headlight-cone" x1="0%" y1="50%" x2="100%" y2="50%">
+                        <stop offset="0%" stop-color="#FDFFFC" stop-opacity="0.28" />
+                        <stop offset="55%" stop-color="#FDFFFC" stop-opacity="0.06" />
+                        <stop offset="100%" stop-color="#FDFFFC" stop-opacity="0" />
+                      </linearGradient>
+                      <linearGradient id="hero-mirror-fade" x1="0" y1="191" x2="0" y2="246" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+                        <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.08" />
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                      </linearGradient>
+                      <mask id="hero-floor-reflection-mask">
+                        <rect x="0" y="191" width="704" height="65" fill="url(#hero-mirror-fade)" />
+                      </mask>
                       <clipPath id="hero-body-clip">
                         <path d="M74 172L70 150C66 136 68 126 80 121C120 114 165 110 208 104C246 80 292 62 346 59C398 57 438 70 468 94C515 100 580 104 622 114C646 120 656 138 653 160L650 172L557.1 172A40 40 0 1 0 482.9 172L227.1 172A40 40 0 1 0 152.9 172Z" />
                       </clipPath>
@@ -270,6 +283,7 @@
                         stroke-linecap="round"
                       />
 
+                      <path class="car-headlight-cone" d="M642 124L698 112V146L641 130Z" fill="url(#hero-headlight-cone)" />
                       <path class="car-headlight" d="M606 118L640 124C645 125 646 128 643 129L612 124Z" fill="#FDFFFC" />
                       <path class="car-taillight" d="M72 130C72 126 76 124 82 123L108 120L106 126L76 133Z" fill="#EE4266" />
                       <path class="car-taillight-glow" d="M74 129L106 122" stroke="#EE4266" stroke-opacity="0.42" stroke-width="6" stroke-linecap="round" fill="none" />
@@ -279,6 +293,7 @@
                           <g class="car-wheel">
                             <circle class="wheel-tire" r="33" />
                             <circle class="wheel-rim" r="23" />
+                            <path class="wheel-glint" d="M-16 -16A23 23 0 0 1 14 -18" />
                             <circle class="wheel-rotor" r="15.5" />
                             <path class="wheel-caliper" d="M14.5 -9.5A17.5 17.5 0 0 1 14.5 9.5L10.5 7A12.8 12.8 0 0 0 10.5 -7Z" />
                             <circle class="wheel-hub" r="6" />
@@ -289,11 +304,23 @@
                           <g class="car-wheel">
                             <circle class="wheel-tire" r="33" />
                             <circle class="wheel-rim" r="23" />
+                            <path class="wheel-glint wheel-glint--front" d="M-16 -16A23 23 0 0 1 14 -18" />
                             <circle class="wheel-rotor" r="15.5" />
                             <path class="wheel-caliper" d="M-14.5 -9.5A17.5 17.5 0 0 0 -14.5 9.5L-10.5 7A12.8 12.8 0 0 1 -10.5 -7Z" />
                             <circle class="wheel-hub" r="6" />
                             <path class="wheel-spokes" d="M0-8V-21M7.6-2.5L20-6.5M4.7 6.5L12.3 17M-4.7 6.5L-12.3 17M-7.6-2.5L-20-6.5" />
                           </g>
+                        </g>
+                      </g>
+
+                      <!-- Reflexo invertido no piso molhado (Coupé) -->
+                      <g class="vehicle-floor-mirror" mask="url(#hero-floor-reflection-mask)">
+                        <g transform="translate(0 320.9) scale(1 -0.68)">
+                          <path fill="#15141B" stroke="url(#hero-car-stroke)" stroke-width="2.2" d="M74 172L70 150C66 136 68 126 80 121C120 114 165 110 208 104C246 80 292 62 346 59C398 57 438 70 468 94C515 100 580 104 622 114C646 120 656 138 653 160L650 172L557.1 172A40 40 0 1 0 482.9 172L227.1 172A40 40 0 1 0 152.9 172Z" />
+                          <circle cx="190" cy="157" r="32" fill="#0E0E13" stroke="rgba(200, 197, 204, 0.55)" stroke-width="2.4" />
+                          <circle cx="520" cy="157" r="32" fill="#0E0E13" stroke="rgba(200, 197, 204, 0.55)" stroke-width="2.4" />
+                          <path d="M606 118L642 125" stroke="#FDFFFC" stroke-width="4" stroke-linecap="round" />
+                          <path d="M74 129L106 122" stroke="#EE4266" stroke-width="5" stroke-linecap="round" />
                         </g>
                       </g>
                     </g>
@@ -315,6 +342,7 @@
                           <g class="car-wheel">
                             <circle class="wheel-tire" r="34" />
                             <circle class="wheel-rim" r="24" />
+                            <path class="wheel-glint" d="M-17 -16A24 24 0 0 1 15 -18" />
                             <circle class="wheel-rotor" r="15.5" />
                             <path class="wheel-caliper" d="M14.5 -9.5A17.5 17.5 0 0 1 14.5 9.5L10.5 7A12.8 12.8 0 0 0 10.5 -7Z" />
                             <circle class="wheel-hub" r="6" />
@@ -325,6 +353,7 @@
                           <g class="car-wheel">
                             <circle class="wheel-tire" r="34" />
                             <circle class="wheel-rim" r="24" />
+                            <path class="wheel-glint wheel-glint--front" d="M-17 -16A24 24 0 0 1 15 -18" />
                             <circle class="wheel-rotor" r="17" />
                             <path class="wheel-caliper" d="M-15.5 -9.5A18.5 18.5 0 0 0 -15.5 9.5L-11 7A13.2 13.2 0 0 1 -11 -7Z" />
                             <circle class="wheel-hub" r="6" />
@@ -373,9 +402,21 @@
                         stroke-linecap="round"
                       />
 
+                      <path class="car-headlight-cone" d="M482 106L554 92V132L474 112Z" fill="url(#hero-headlight-cone)" />
                       <path class="car-headlight" d="M462 101L484 107L472 111L458 106Z" fill="#FDFFFC" />
                       <path class="car-taillight" d="M180 99L202 106L198 110L178 103Z" fill="#EE4266" />
                       <path class="car-taillight-glow" d="M180 101L200 108" stroke="#EE4266" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round" fill="none" />
+
+                      <!-- Reflexo invertido no piso molhado (Mota) -->
+                      <g class="vehicle-floor-mirror" mask="url(#hero-floor-reflection-mask)">
+                        <g transform="translate(0 320.9) scale(1 -0.68)">
+                          <path fill="#15141B" stroke="url(#hero-car-stroke)" stroke-width="2.2" d="M178 96C206 100 238 111 266 114C284 115 300 112 316 107C334 92 352 82 376 83C392 84 404 88 416 90L464 96L488 107C474 117 458 128 446 142C434 155 422 164 410 166H326C320 156 316 146 314 138C294 132 276 127 256 124C228 119 200 110 178 96Z" />
+                          <circle cx="232" cy="157" r="33" fill="#0E0E13" stroke="rgba(200, 197, 204, 0.55)" stroke-width="2.4" />
+                          <circle cx="478" cy="157" r="33" fill="#0E0E13" stroke="rgba(200, 197, 204, 0.55)" stroke-width="2.4" />
+                          <path d="M462 104L484 108" stroke="#FDFFFC" stroke-width="4" stroke-linecap="round" />
+                          <path d="M180 101L200 108" stroke="#EE4266" stroke-width="5" stroke-linecap="round" />
+                        </g>
+                      </g>
                     </g>
 
                     <line x1="60" y1="191" x2="644" y2="191" stroke="url(#hero-floor-line)" stroke-width="2" stroke-linecap="round" />
@@ -495,7 +536,7 @@
                     <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
                     <path d="M8 4.8V8l2.2 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
-                  <span>~1h</span>
+                  <span><span class="approx-tilde">~</span>1h</span>
                 </span>
                 <a class="service-action-btn" href="#prices">
                   <span>Ver preços</span>
@@ -530,7 +571,7 @@
                     <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
                     <path d="M8 4.8V8l2.2 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
-                  <span>~1h30–2h</span>
+                  <span>1h30–2h</span>
                 </span>
                 <a class="service-action-btn" href="#prices">
                   <span>Ver preços</span>
@@ -564,12 +605,18 @@
                     <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
                     <path d="M8 4.8V8l2.2 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
-                  <span>~45 min</span>
+                  <span><span class="approx-tilde">~</span>45 min</span>
                 </span>
-                <button class="service-action-btn" type="button" data-select-extra="motor" data-label-default="Adicionar extra +20€" data-label-active="Extra adicionado" aria-pressed="false">
-                  <span class="service-action-label">Adicionar extra +20€</span>
-                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <button class="service-action-btn" type="button" data-select-extra="motor" aria-pressed="false">
+                  <span class="service-action-label">
+                    <span class="service-action-default">Adicionar extra <span class="extra-plus">+</span>20€</span>
+                    <span class="service-action-active">Extra adicionado</span>
+                  </span>
+                  <svg class="service-icon-plus" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M8 3.5v9M3.5 8h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <svg class="service-icon-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="m3.5 8.5 3 3 6-6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                 </button>
               </div>

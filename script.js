@@ -617,15 +617,8 @@ function syncServiceCards(selection) {
   extraButtons.forEach((button) => {
     const extraId = button.dataset.selectExtra || "";
     const isActive = selectedExtraIds.has(extraId);
-    const labelEl = button.querySelector(".service-action-label");
 
     button.setAttribute("aria-pressed", String(isActive));
-
-    if (labelEl) {
-      labelEl.textContent = isActive
-        ? button.dataset.labelActive || "Extra adicionado"
-        : button.dataset.labelDefault || "Adicionar extra";
-    }
   });
 }
 

@@ -874,7 +874,8 @@ body.hero-spotlight-active .hero-stage {
   border-radius: 999px;
   background: linear-gradient(90deg, transparent, rgba(253, 255, 252, 0.96), transparent);
   box-shadow: 0 0 18px rgba(253, 255, 252, 0.48);
-  transform: translateX(-50%);
+  transform: translateX(-50%) scaleX(1);
+  transition: transform 420ms var(--ease-out), box-shadow 420ms var(--ease-out);
   animation: studio-led-pulse 5.2s ease-in-out infinite;
 }
 
@@ -885,8 +886,31 @@ body.hero-spotlight-active .hero-stage {
   left: 4%;
   right: 4%;
   height: 7.5rem;
-  background: radial-gradient(ellipse at 50% 0%, rgba(253, 255, 252, 0.20), transparent 72%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(253, 255, 252, 0.22), transparent 72%);
   pointer-events: none;
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+}
+
+.hero-stage.is-moto .stage-light-bar {
+  transform: translateX(-50%) scaleX(1.12);
+  box-shadow: 0 0 26px rgba(253, 255, 252, 0.72), 0 0 38px rgba(238, 66, 102, 0.32);
+}
+
+.hero-stage.is-moto .stage-light-bar::after {
+  opacity: 1;
+  transform: scaleY(1.12);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-stage:hover .stage-light-bar {
+    transform: translateX(-50%) scaleX(1.12);
+    box-shadow: 0 0 26px rgba(253, 255, 252, 0.72), 0 0 38px rgba(238, 66, 102, 0.32);
+  }
+
+  .hero-stage:hover .stage-light-bar::after {
+    opacity: 1;
+    transform: scaleY(1.12);
+  }
 }
 
 .stage-blueprint {
@@ -1006,12 +1030,29 @@ body.hero-spotlight-active .hero-stage {
   animation: specular-pulse 5.2s ease-in-out infinite;
 }
 
+.car-headlight-cone {
+  opacity: 0.52;
+  animation: showroom-light-pulse 5.2s ease-in-out infinite;
+}
+
 .car-headlight {
-  filter: drop-shadow(0 0 8px rgba(253, 255, 252, 0.7));
+  filter: drop-shadow(0 0 8px rgba(253, 255, 252, 0.72));
+  animation: showroom-light-pulse 5.2s ease-in-out infinite;
 }
 
 .car-taillight {
-  filter: drop-shadow(0 0 8px rgba(238, 66, 102, 0.75));
+  filter: drop-shadow(0 0 8px rgba(238, 66, 102, 0.78));
+  animation: showroom-light-pulse 5.2s ease-in-out infinite;
+}
+
+.car-taillight-glow {
+  animation: showroom-light-pulse 5.2s ease-in-out infinite;
+}
+
+.vehicle-floor-mirror {
+  pointer-events: none;
+  opacity: 0.85;
+  animation: mirror-shimmer 5.2s ease-in-out infinite;
 }
 
 .car-wheel {
@@ -1031,6 +1072,19 @@ body.hero-spotlight-active .hero-stage {
   stroke-width: 1.4;
 }
 
+.wheel-glint {
+  fill: none;
+  stroke: rgba(253, 255, 252, 0.88);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  opacity: 0.12;
+  animation: wheel-rim-glint 5.2s ease-in-out infinite;
+}
+
+.wheel-glint--front {
+  animation-delay: 0.85s;
+}
+
 .wheel-rotor {
   fill: none;
   stroke: rgba(200, 197, 204, 0.22);
@@ -1040,6 +1094,7 @@ body.hero-spotlight-active .hero-stage {
 .wheel-caliper {
   fill: var(--accent);
   fill-opacity: 0.88;
+  animation: showroom-light-pulse 5.2s ease-in-out infinite;
 }
 
 .wheel-hub {
@@ -1138,19 +1193,31 @@ body.hero-spotlight-active .hero-stage {
 
 .water-droplets span {
   position: absolute;
-  width: 4px;
-  height: 6px;
+  width: 4.5px;
+  height: 7px;
   border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
   background: radial-gradient(
-    circle at 35% 30%,
-    rgba(253, 255, 252, 0.96) 0%,
-    rgba(200, 197, 204, 0.36) 58%,
-    rgba(238, 66, 102, 0.14) 100%
+    circle at 35% 28%,
+    rgba(253, 255, 252, 1) 0%,
+    rgba(200, 197, 204, 0.45) 56%,
+    rgba(238, 66, 102, 0.18) 100%
   );
-  box-shadow: 0 0 6px rgba(253, 255, 252, 0.45);
+  box-shadow: 0 0 8px rgba(253, 255, 252, 0.58);
   opacity: 0;
   will-change: transform, opacity;
   animation: water-bead 4.6s var(--ease-out) infinite;
+}
+
+.water-droplets span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 72%;
+  width: 1.2px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, rgba(253, 255, 252, 0.5));
+  transform: translateX(-50%);
 }
 
 .water-droplets span:nth-child(1) {
@@ -1624,6 +1691,39 @@ body.hero-spotlight-active .hero-stage {
   height: 0.95rem;
   color: var(--accent-on-light);
   transition: transform 200ms var(--ease-out);
+}
+
+.service-action-active,
+.service-action-btn .service-icon-check {
+  display: none;
+}
+
+.service-action-btn[aria-pressed="true"] .service-action-default,
+.service-action-btn[aria-pressed="true"] .service-icon-plus {
+  display: none;
+}
+
+.service-action-btn[aria-pressed="true"] .service-action-active {
+  display: inline;
+}
+
+.service-action-btn[aria-pressed="true"] .service-icon-check {
+  display: block;
+}
+
+.extra-plus {
+  font-size: 1.18em;
+  font-weight: 900;
+  line-height: 1;
+  margin-right: 0.04em;
+}
+
+.approx-tilde {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.12em;
+  font-weight: 700;
+  line-height: 1;
+  margin-right: 0.05em;
 }
 
 .service-action-btn:hover {
@@ -3085,6 +3185,46 @@ body.hero-spotlight-active .hero-stage {
   100% {
     opacity: 0;
     transform: translate3d(-50%, 0, 0) scale(1.45);
+  }
+}
+
+@keyframes showroom-light-pulse {
+  0%,
+  100% {
+    opacity: 0.76;
+  }
+  42% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.84;
+  }
+}
+
+@keyframes wheel-rim-glint {
+  0%,
+  12%,
+  100% {
+    opacity: 0.14;
+  }
+  32% {
+    opacity: 0.92;
+  }
+  54% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes mirror-shimmer {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  40% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 0.8;
   }
 }
 
