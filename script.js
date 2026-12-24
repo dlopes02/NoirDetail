@@ -266,6 +266,111 @@ if (cursorGlow && !prefersReducedMotion.matches) {
   cursorGlow.remove();
 }
 
+/* Interação de estúdio no Hero (spotlight + tilt 3D / parallax subtil) */
+
+const heroSection = document.getElementById("inicio");
+const heroStage = heroSection?.querySelector(".hero-stage");
+const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+if (heroSection && heroStage && finePointerQuery.matches && !prefersReducedMotion.matches) {
+  let currentTiltX = 0;
+  let currentTiltY = 0;
+  let targetTiltX = 0;
+  let targetTiltY = 0;
+  let currentShiftX = 0;
+  let currentShiftY = 0;
+  let targetShiftX = 0;
+  let targetShiftY = 0;
+  let heroRafId = 0;
+
+  function renderHeroMotion() {
+    currentTiltX += (targetTiltX - currentTiltX) * 0.1;
+    currentTiltY += (targetTiltY - currentTiltY) * 0.1;
+    currentShiftX += (targetShiftX - currentShiftX) * 0.1;
+    currentShiftY += (targetShiftY - currentShiftY) * 0.1;
+
+    const settled =
+      Math.abs(targetTiltX - currentTiltX) < 0.01 &&
+      Math.abs(targetTiltY - currentTiltY) < 0.01 &&
+      Math.abs(targetShiftX - currentShiftX) < 0.02 &&
+      Math.abs(targetShiftY - currentShiftY) < 0.02;
+
+    if (settled) {
+      currentTiltX = targetTiltX;
+      currentTiltY = targetTiltY;
+      currentShiftX = targetShiftX;
+      currentShiftY = targetShiftY;
+    }
+
+    heroStage.style.setProperty("--tilt-x", `${currentTiltX.toFixed(3)}deg`);
+    heroStage.style.setProperty("--tilt-y", `${currentTiltY.toFixed(3)}deg`);
+    heroStage.style.setProperty("--shift-x", `${currentShiftX.toFixed(2)}px`);
+    heroStage.style.setProperty("--shift-y", `${currentShiftY.toFixed(2)}px`);
+    heroStage.style.setProperty("--bg-shift-x", `${(-currentShiftX * 0.72).toFixed(2)}px`);
+    heroStage.style.setProperty("--bg-shift-y", `${(-currentShiftY * 0.72).toFixed(2)}px`);
+
+    if (settled) {
+      heroRafId = 0;
+      return;
+    }
+
+    heroRafId = requestAnimationFrame(renderHeroMotion);
+  }
+
+  function scheduleHeroMotion() {
+    if (!heroRafId) {
+      heroRafId = requestAnimationFrame(renderHeroMotion);
+    }
+  }
+
+  heroSection.addEventListener(
+    "pointermove",
+    (event) => {
+      if (event.pointerType && event.pointerType !== "mouse") return;
+
+      const heroRect = heroSection.getBoundingClientRect();
+      const stageRect = heroStage.getBoundingClientRect();
+
+      const heroX = ((event.clientX - heroRect.left) / heroRect.width) * 100;
+      const heroY = ((event.clientY - heroRect.top) / heroRect.height) * 100;
+      heroSection.style.setProperty("--mx", `${heroX.toFixed(2)}%`);
+      heroSection.style.setProperty("--my", `${heroY.toFixed(2)}%`);
+      heroSection.style.setProperty("--hero-spot", "1");
+
+      const stageX = ((event.clientX - stageRect.left) / stageRect.width) * 100;
+      const stageY = ((event.clientY - stageRect.top) / stageRect.height) * 100;
+      heroStage.style.setProperty("--stage-mx", `${stageX.toFixed(2)}%`);
+      heroStage.style.setProperty("--stage-my", `${stageY.toFixed(2)}%`);
+
+      const normX = Math.max(-1, Math.min(1, ((event.clientX - stageRect.left) / stageRect.width - 0.5) * 2));
+      const normY = Math.max(-1, Math.min(1, ((event.clientY - stageRect.top) / stageRect.height - 0.5) * 2));
+
+      targetTiltY = normX * 3.5;
+      targetTiltX = -normY * 3.2;
+      targetShiftX = normX * 7;
+      targetShiftY = normY * 5;
+
+      body.classList.add("hero-spotlight-active");
+      scheduleHeroMotion();
+    },
+    { passive: true }
+  );
+
+  heroSection.addEventListener("pointerleave", () => {
+    heroSection.style.setProperty("--hero-spot", "0");
+    targetTiltX = 0;
+    targetTiltY = 0;
+    targetShiftX = 0;
+    targetShiftY = 0;
+    body.classList.remove("hero-spotlight-active");
+    scheduleHeroMotion();
+  });
+} else if (heroStage) {
+  heroStage.addEventListener("click", () => {
+    heroStage.classList.toggle("is-moto");
+  });
+}
+
 /* Copiar contactos */
 
 function legacyCopy(text) {
@@ -497,16 +602,30 @@ function syncServiceCards(selection) {
 
   serviceButtons.forEach((button) => {
     const isSelected = button.dataset.serviceId === selection.service.id;
+    const textEl = button.querySelector(".btn-select-text");
 
     button.setAttribute("aria-pressed", String(isSelected));
     button.closest(".price-card")?.classList.toggle("is-selected", isSelected);
+
+    if (textEl) {
+      textEl.textContent = isSelected
+        ? button.dataset.labelActive || "Serviço selecionado"
+        : button.dataset.labelDefault || "Selecionar serviço";
+    }
   });
 
   extraButtons.forEach((button) => {
     const extraId = button.dataset.selectExtra || "";
     const isActive = selectedExtraIds.has(extraId);
+    const labelEl = button.querySelector(".service-action-label");
 
     button.setAttribute("aria-pressed", String(isActive));
+
+    if (labelEl) {
+      labelEl.textContent = isActive
+        ? button.dataset.labelActive || "Extra adicionado"
+        : button.dataset.labelDefault || "Adicionar extra";
+    }
   });
 }
 
@@ -565,7 +684,6 @@ serviceButtons.forEach((button) => {
     input.checked = true;
     updateBooking();
 
-    document.getElementById("contacts")?.scrollIntoView(getScrollOptions());
     showToast(button.dataset.toast || `${input.dataset.label || "Serviço"} selecionado no formulário`);
   });
 });
@@ -577,11 +695,11 @@ extraButtons.forEach((button) => {
 
     if (!input) return;
 
-    input.checked = true;
+    input.checked = !input.checked;
     updateBooking();
 
-    document.getElementById("contacts")?.scrollIntoView(getScrollOptions());
-    showToast(button.dataset.toast || `${input.dataset.label || "Extra"} adicionado à marcação`);
+    const label = input.dataset.label || "Extra";
+    showToast(input.checked ? `${label} adicionado à marcação` : `${label} removido da marcação`);
   });
 });
 

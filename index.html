@@ -9,7 +9,7 @@
     <meta property="og:description" content="Detailing premium ao domicílio para automóveis e motociclos." />
     <meta property="og:image" content="https://noirdetail.pt/assets/images/share.jpg?v=e223cc21" />
     <meta property="og:url" content="https://noirdetail.pt" />
-    <title>noir detail</title>
+    <title>Noir Detail · Detailing ao Domicílio</title>
     <link rel="icon" type="image/svg+xml" href="files/noir-detail-favicon.svg" />
     <link rel="shortcut icon" href="files/noir-detail-favicon.svg" />
     <link rel="stylesheet" href="style.css" />
@@ -22,7 +22,34 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="#top" aria-label="Noir Detail início">
-          <img class="brand-logo" src="files/noir-detail-logo.svg" alt="Noir Detail" width="144" height="52" />
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="36" height="36" fill="none" focusable="false">
+              <defs>
+                <linearGradient id="brand-accent" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#EE4266" />
+                  <stop offset="100%" stop-color="#FF597B" />
+                </linearGradient>
+                <clipPath id="brand-frame-clip">
+                  <path d="M13 2H62V51L51 62H2V13Z" />
+                </clipPath>
+              </defs>
+              <path d="M13 2H62V51L51 62H2V13Z" fill="#15141B" />
+              <g clip-path="url(#brand-frame-clip)">
+                <path class="brand-mark-sheen" d="M-10 24L24 -10H38L-10 38Z" fill="#FDFFFC" fill-opacity="0.1" />
+              </g>
+              <path d="M13 2H62V51L51 62H2V13Z" stroke="url(#brand-accent)" stroke-width="2.4" stroke-linejoin="miter" />
+              <path d="M10.5 17H16.5L24.5 34.5V17H30.5V47H24.5L16.5 29.5V47H10.5Z" fill="#FDFFFC" />
+              <path
+                fill-rule="evenodd"
+                fill="url(#brand-accent)"
+                d="M34.5 21.5L39 17H42.2C49.8 17 53.5 23 53.5 32C53.5 41 49.8 47 42.2 47H34.5ZM40.5 23V41H42C45.8 41 47.6 37.5 47.6 32C47.6 26.5 45.8 23 42 23Z"
+              />
+            </svg>
+          </span>
+          <span class="brand-wordmark">
+            <span class="brand-noir">noir</span>
+            <span class="brand-detail">detail</span>
+          </span>
         </a>
 
         <button class="nav-toggle" type="button" aria-label="Alternar menu de navegação" aria-expanded="false" aria-controls="site-nav">
@@ -115,109 +142,263 @@
             </div>
           </div>
 
-          <div class="hero-stage" data-reveal>
-            <div class="stage-topbar" aria-hidden="true">
-              <span class="stage-tag">
-                <span class="stage-dot"></span>
-                Studio Bay · 01
-              </span>
-              <span class="stage-spec">Auto &amp; Moto</span>
-            </div>
-
-            <div class="hero-wash" aria-hidden="true">
-              <div class="stage-light-bar"></div>
-              <div class="stage-blueprint">
-                <span class="bp-axis bp-axis-h"></span>
-                <span class="bp-axis bp-axis-v"></span>
+          <div class="hero-stage-wrap" data-reveal>
+            <div class="hero-stage">
+              <div class="stage-topbar" aria-hidden="true">
+                <span class="stage-tag">
+                  <span class="stage-dot"></span>
+                  Estúdio Móvel · 01
+                </span>
+                <span class="stage-spec">
+                  <span class="spec-auto">Auto</span>
+                  <span class="spec-sep">&amp;</span>
+                  <span class="spec-moto">Moto</span>
+                </span>
               </div>
 
-              <div class="wash-car">
-                <div class="stage-gloss-sweep"></div>
-                <div class="clean-sparkles">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                  <span></span>
+              <div class="hero-wash" aria-hidden="true">
+                <div class="stage-light-bar"></div>
+                <div class="stage-blueprint">
+                  <span class="bp-axis bp-axis-h"></span>
+                  <span class="bp-axis bp-axis-v"></span>
                 </div>
+                <span class="stage-corner stage-corner--tl">pH Neutro · Acabamento Cerâmico</span>
+                <span class="stage-corner stage-corner--br">Brilho Espelhado</span>
 
-                <svg class="wash-car-logo" viewBox="0 0 704 256" focusable="false">
-                  <defs>
-                    <linearGradient id="hero-car-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#EE4266" stop-opacity="0.72" />
-                      <stop offset="48%" stop-color="#FF597B" stop-opacity="1" />
-                      <stop offset="100%" stop-color="#EE4266" stop-opacity="0.82" />
-                    </linearGradient>
-                    <linearGradient id="hero-gloss-highlight" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#FDFFFC" stop-opacity="0" />
-                      <stop offset="45%" stop-color="#FDFFFC" stop-opacity="0.75" />
-                      <stop offset="100%" stop-color="#FDFFFC" stop-opacity="0" />
-                    </linearGradient>
-                    <linearGradient id="hero-floor-line" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#FDFFFC" stop-opacity="0" />
-                      <stop offset="25%" stop-color="#C8C5CC" stop-opacity="0.32" />
-                      <stop offset="50%" stop-color="#EE4266" stop-opacity="0.65" />
-                      <stop offset="75%" stop-color="#C8C5CC" stop-opacity="0.32" />
-                      <stop offset="100%" stop-color="#FDFFFC" stop-opacity="0" />
-                    </linearGradient>
-                  </defs>
+                <div class="wash-car">
+                  <div class="water-rinse-veil"></div>
 
-                  <g class="car-guides" fill="none" stroke="#C8C5CC" stroke-opacity="0.16" stroke-width="1">
-                    <line x1="60" y1="188" x2="660" y2="188" />
-                    <line x1="210" y1="112" x2="210" y2="206" stroke-dasharray="3 5" />
-                    <line x1="560" y1="112" x2="560" y2="206" stroke-dasharray="3 5" />
-                    <path d="M74 44h16M74 44v16M646 44h-16M646 44v16" stroke-opacity="0.34" />
-                  </g>
+                  <div class="water-droplets">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
 
-                  <g class="car-outline" fill="none" stroke="url(#hero-car-stroke)" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M88 126c-2-16 3-25 13-26 22-3 51-3 85-3 40-15 78-28 114-37 35-8 65-10 87-6 21 10 45 28 72 52 64-2 121-1 171 2 35 2 60 6 74 11" />
-                    <path d="M186 97c37 0 67 2 88 8l154-5" />
-                    <path d="M274 105l-11-34c30-7 60-11 91-12 10 0 18 2 26 7l67 49" />
-                    <path d="M88 126c-8 0-12 2-12 7 0 4 5 9 15 15" />
-                    <path d="M704 119l-10 38 26 3 9 6-58-1 6-41" />
-                  </g>
+                  <div class="clean-sparkles">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
 
-                  <path
-                    class="car-specular"
-                    d="M270 67c32-8 63-11 95-9 18 3 38 14 60 32"
-                    fill="none"
-                    stroke="url(#hero-gloss-highlight)"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                  />
+                  <svg class="wash-car-logo" viewBox="0 0 704 256" focusable="false">
+                    <defs>
+                      <linearGradient id="hero-car-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#EE4266" stop-opacity="0.72" />
+                        <stop offset="48%" stop-color="#FF597B" stop-opacity="1" />
+                        <stop offset="100%" stop-color="#EE4266" stop-opacity="0.82" />
+                      </linearGradient>
+                      <linearGradient id="hero-gloss-highlight" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#FDFFFC" stop-opacity="0" />
+                        <stop offset="45%" stop-color="#FDFFFC" stop-opacity="0.78" />
+                        <stop offset="100%" stop-color="#FDFFFC" stop-opacity="0" />
+                      </linearGradient>
+                      <linearGradient id="hero-floor-line" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#FDFFFC" stop-opacity="0" />
+                        <stop offset="25%" stop-color="#C8C5CC" stop-opacity="0.32" />
+                        <stop offset="50%" stop-color="#EE4266" stop-opacity="0.65" />
+                        <stop offset="75%" stop-color="#C8C5CC" stop-opacity="0.32" />
+                        <stop offset="100%" stop-color="#FDFFFC" stop-opacity="0" />
+                      </linearGradient>
+                      <linearGradient id="hero-body-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#1F1D27" stop-opacity="0.94" />
+                        <stop offset="100%" stop-color="#0E0E13" stop-opacity="0.94" />
+                      </linearGradient>
+                      <linearGradient id="hero-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#FDFFFC" stop-opacity="0" />
+                        <stop offset="38%" stop-color="#FDFFFC" stop-opacity="0.14" />
+                        <stop offset="52%" stop-color="#FDFFFC" stop-opacity="0.72" />
+                        <stop offset="68%" stop-color="#FF597B" stop-opacity="0.30" />
+                        <stop offset="100%" stop-color="#EE4266" stop-opacity="0" />
+                      </linearGradient>
+                      <radialGradient id="hero-ground-shadow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#030301" stop-opacity="0.72" />
+                        <stop offset="100%" stop-color="#030301" stop-opacity="0" />
+                      </radialGradient>
+                      <clipPath id="hero-body-clip">
+                        <path d="M74 172L70 150C66 136 68 126 80 121C120 114 165 110 208 104C246 80 292 62 346 59C398 57 438 70 468 94C515 100 580 104 622 114C646 120 656 138 653 160L650 172L557.1 172A40 40 0 1 0 482.9 172L227.1 172A40 40 0 1 0 152.9 172Z" />
+                      </clipPath>
+                      <clipPath id="hero-moto-clip">
+                        <path d="M178 96C206 100 238 111 266 114C284 115 300 112 316 107C334 92 352 82 376 83C392 84 404 88 416 90L464 96L488 107C474 117 458 128 446 142C434 155 422 164 410 166H326C320 156 316 146 314 138C294 132 276 127 256 124C228 119 200 110 178 96Z" />
+                      </clipPath>
+                    </defs>
 
-                  <g class="car-wheels">
-                    <g transform="translate(210 155)">
-                      <g class="car-wheel">
-                        <circle class="wheel-tire" r="32" />
-                        <circle class="wheel-rim" r="22" />
-                        <circle class="wheel-hub" r="8" />
-                        <path class="wheel-spokes" d="M0-22v14M0 8v14M-22 0h14M8 0h14M-15.5-15.5l9.9 9.9M5.6 5.6l9.9 9.9M15.5-15.5l-9.9 9.9M-5.6 5.6l-9.9 9.9" />
+                    <ellipse cx="352" cy="192" rx="318" ry="9" fill="url(#hero-ground-shadow)" />
+
+                    <g class="car-guides" fill="none" stroke="#C8C5CC" stroke-opacity="0.16" stroke-width="1">
+                      <line x1="40" y1="191" x2="664" y2="191" />
+                      <path d="M74 44h16M74 44v16M646 44h-16M646 44v16" stroke-opacity="0.34" />
+                    </g>
+
+                    <!-- Veículo 1: Coupé -->
+                    <g class="wash-vehicle wash-vehicle--car">
+                      <g class="car-outline" fill="none" stroke="url(#hero-car-stroke)" stroke-linecap="round" stroke-linejoin="round">
+                        <path class="car-body" fill="url(#hero-body-fill)" d="M74 172L70 150C66 136 68 126 80 121C120 114 165 110 208 104C246 80 292 62 346 59C398 57 438 70 468 94C515 100 580 104 622 114C646 120 656 138 653 160L650 172L557.1 172A40 40 0 1 0 482.9 172L227.1 172A40 40 0 1 0 152.9 172Z" />
+                        <path class="car-window" fill="#0E0E13" fill-opacity="0.8" stroke="#C8C5CC" stroke-opacity="0.4" stroke-width="1.6" d="M216 101C252 81 296 67 346 64C392 62 426 74 452 97C382 100 292 102 216 101Z" />
+                        <path class="car-detail" d="M328 65L314 100" />
+                        <path class="car-detail" d="M306 101C298 118 294 142 297 165" />
+                        <path class="car-detail" d="M452 97C457 116 458 140 454 165" />
+                        <path class="car-detail" d="M92 128C154 120 204 117 256 121C346 128 456 124 612 124" />
+                        <path class="car-detail" d="M244 152C312 146 392 145 456 150" />
+                        <path class="car-detail car-skirt" d="M230 167L248 163H458L478 167" />
+                        <path class="car-detail" d="M324 112H344" />
+                      </g>
+
+                      <g clip-path="url(#hero-body-clip)">
+                        <rect class="gloss-beam" x="0" y="36" width="156" height="168" fill="url(#hero-beam)" />
+                      </g>
+
+                      <path
+                        class="car-specular"
+                        d="M480 100C530 105 582 109 616 117"
+                        fill="none"
+                        stroke="url(#hero-gloss-highlight)"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        class="car-specular"
+                        d="M232 94C262 78 300 68 346 66"
+                        fill="none"
+                        stroke="url(#hero-gloss-highlight)"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+
+                      <path class="car-headlight" d="M606 118L640 124C645 125 646 128 643 129L612 124Z" fill="#FDFFFC" />
+                      <path class="car-taillight" d="M72 130C72 126 76 124 82 123L108 120L106 126L76 133Z" fill="#EE4266" />
+                      <path class="car-taillight-glow" d="M74 129L106 122" stroke="#EE4266" stroke-opacity="0.42" stroke-width="6" stroke-linecap="round" fill="none" />
+
+                      <g class="car-wheels">
+                        <g transform="translate(190 157)">
+                          <g class="car-wheel">
+                            <circle class="wheel-tire" r="33" />
+                            <circle class="wheel-rim" r="23" />
+                            <circle class="wheel-rotor" r="15.5" />
+                            <path class="wheel-caliper" d="M14.5 -9.5A17.5 17.5 0 0 1 14.5 9.5L10.5 7A12.8 12.8 0 0 0 10.5 -7Z" />
+                            <circle class="wheel-hub" r="6" />
+                            <path class="wheel-spokes" d="M0-8V-21M7.6-2.5L20-6.5M4.7 6.5L12.3 17M-4.7 6.5L-12.3 17M-7.6-2.5L-20-6.5" />
+                          </g>
+                        </g>
+                        <g transform="translate(520 157)">
+                          <g class="car-wheel">
+                            <circle class="wheel-tire" r="33" />
+                            <circle class="wheel-rim" r="23" />
+                            <circle class="wheel-rotor" r="15.5" />
+                            <path class="wheel-caliper" d="M-14.5 -9.5A17.5 17.5 0 0 0 -14.5 9.5L-10.5 7A12.8 12.8 0 0 1 -10.5 -7Z" />
+                            <circle class="wheel-hub" r="6" />
+                            <path class="wheel-spokes" d="M0-8V-21M7.6-2.5L20-6.5M4.7 6.5L12.3 17M-4.7 6.5L-12.3 17M-7.6-2.5L-20-6.5" />
+                          </g>
+                        </g>
                       </g>
                     </g>
-                    <g transform="translate(560 155)">
-                      <g class="car-wheel">
-                        <circle class="wheel-tire" r="32" />
-                        <circle class="wheel-rim" r="22" />
-                        <circle class="wheel-hub" r="8" />
-                        <path class="wheel-spokes" d="M0-22v14M0 8v14M-22 0h14M8 0h14M-15.5-15.5l9.9 9.9M5.6 5.6l9.9 9.9M15.5-15.5l-9.9 9.9M-5.6 5.6l-9.9 9.9" />
+
+                    <!-- Veículo 2: Mota Desportiva (hover) -->
+                    <g class="wash-vehicle wash-vehicle--moto">
+                      <!-- Braço oscilante, amortecedor, motor e escape -->
+                      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M232 157L318 148L322 158L234 162Z" fill="#15141B" stroke="rgba(200, 197, 204, 0.4)" stroke-width="1.6" />
+                        <path d="M294 126L309 148" stroke="#EE4266" stroke-width="2.6" />
+                        <path d="M316 122H396L412 154L388 164H326Z" fill="#15141B" stroke="rgba(200, 197, 204, 0.28)" stroke-width="1.4" />
+                        <path d="M292 155L210 127L215 119L298 146Z" fill="#1F1D27" stroke="rgba(200, 197, 204, 0.56)" stroke-width="1.6" />
+                        <path d="M210 127L215 119" stroke="#FDFFFC" stroke-opacity="0.72" stroke-width="2.2" />
                       </g>
+
+                      <!-- Rodas da mota -->
+                      <g class="car-wheels">
+                        <g transform="translate(232 157)">
+                          <g class="car-wheel">
+                            <circle class="wheel-tire" r="34" />
+                            <circle class="wheel-rim" r="24" />
+                            <circle class="wheel-rotor" r="15.5" />
+                            <path class="wheel-caliper" d="M14.5 -9.5A17.5 17.5 0 0 1 14.5 9.5L10.5 7A12.8 12.8 0 0 0 10.5 -7Z" />
+                            <circle class="wheel-hub" r="6" />
+                            <path class="wheel-spokes" d="M0-8V-22M7.6-2.5L21-6.8M4.7 6.5L13 18M-4.7 6.5L-13 18M-7.6-2.5L-21-6.8" />
+                          </g>
+                        </g>
+                        <g transform="translate(478 157)">
+                          <g class="car-wheel">
+                            <circle class="wheel-tire" r="34" />
+                            <circle class="wheel-rim" r="24" />
+                            <circle class="wheel-rotor" r="17" />
+                            <path class="wheel-caliper" d="M-15.5 -9.5A18.5 18.5 0 0 0 -15.5 9.5L-11 7A13.2 13.2 0 0 1 -11 -7Z" />
+                            <circle class="wheel-hub" r="6" />
+                            <path class="wheel-spokes" d="M0-8V-22M7.6-2.5L21-6.8M4.7 6.5L13 18M-4.7 6.5L-13 18M-7.6-2.5L-21-6.8" />
+                          </g>
+                        </g>
+                      </g>
+
+                      <!-- Forquilha invertida e guarda-lamas frontal -->
+                      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M430 92L456 128" stroke="#C8C5CC" stroke-opacity="0.72" stroke-width="4.2" />
+                        <path d="M456 128L478 157" stroke="#FDFFFC" stroke-opacity="0.65" stroke-width="2.6" />
+                        <path d="M446 129C462 118 486 118 504 126" stroke="url(#hero-car-stroke)" stroke-width="2.4" />
+                      </g>
+
+                      <!-- Carenagem, depósito, rabeta e viseira -->
+                      <g class="car-outline" fill="none" stroke="url(#hero-car-stroke)" stroke-linecap="round" stroke-linejoin="round">
+                        <path class="car-body" fill="url(#hero-body-fill)" d="M178 96C206 100 238 111 266 114C284 115 300 112 316 107C334 92 352 82 376 83C392 84 404 88 416 90L464 96L488 107C474 117 458 128 446 142C434 155 422 164 410 166H326C320 156 316 146 314 138C294 132 276 127 256 124C228 119 200 110 178 96Z" />
+                        <path class="car-window" fill="#0E0E13" fill-opacity="0.82" stroke="#C8C5CC" stroke-opacity="0.45" stroke-width="1.6" d="M396 86C404 71 424 67 446 78L468 96C444 91 418 89 396 86Z" />
+                        <path class="car-detail" d="M322 108C346 108 378 116 408 134" />
+                        <path class="car-detail" d="M416 110L446 114" />
+                        <path class="car-detail" d="M410 122L440 126" />
+                        <path class="car-detail" d="M266 114C284 117 302 117 316 114" />
+                        <path class="car-detail car-skirt" d="M332 162H406" />
+                        <path class="car-detail" d="M394 84L412 88" />
+                      </g>
+
+                      <g clip-path="url(#hero-moto-clip)">
+                        <rect class="gloss-beam" x="0" y="36" width="156" height="168" fill="url(#hero-beam)" />
+                      </g>
+
+                      <path
+                        class="car-specular"
+                        d="M324 100C344 86 372 82 396 88"
+                        fill="none"
+                        stroke="url(#hero-gloss-highlight)"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        class="car-specular"
+                        d="M404 75C424 73 444 80 462 93"
+                        fill="none"
+                        stroke="url(#hero-gloss-highlight)"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                      />
+
+                      <path class="car-headlight" d="M462 101L484 107L472 111L458 106Z" fill="#FDFFFC" />
+                      <path class="car-taillight" d="M180 99L202 106L198 110L178 103Z" fill="#EE4266" />
+                      <path class="car-taillight-glow" d="M180 101L200 108" stroke="#EE4266" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round" fill="none" />
                     </g>
-                  </g>
 
-                  <line x1="68" y1="190" x2="656" y2="190" stroke="url(#hero-floor-line)" stroke-width="2" stroke-linecap="round" />
-                </svg>
+                    <line x1="60" y1="191" x2="644" y2="191" stroke="url(#hero-floor-line)" stroke-width="2" stroke-linecap="round" />
+                  </svg>
 
-                <div class="stage-floor-reflection"></div>
+                  <div class="stage-water-ripples">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="stage-floor-reflection"></div>
+                  <div class="stage-floor-sweep"></div>
+                </div>
               </div>
-            </div>
 
-            <div class="hero-stat">
-              <div class="hero-stat-price">
-                <span>desde</span>
-                <strong>30€</strong>
+              <div class="hero-stat">
+                <div class="hero-stat-price">
+                  <span>desde</span>
+                  <strong>30€</strong>
+                </div>
+                <span class="hero-stat-divider" aria-hidden="true"></span>
+                <span class="hero-stat-note">serviços rápidos</span>
               </div>
-              <span class="hero-stat-divider" aria-hidden="true"></span>
-              <span class="hero-stat-note">serviços rápidos</span>
             </div>
           </div>
         </div>
@@ -316,12 +497,12 @@
                   </svg>
                   <span>~1h</span>
                 </span>
-                <button class="service-action-btn" type="button" data-select-service data-service-id="exterior" data-toast="Exterior selecionado no formulário" aria-pressed="false">
-                  <span>Incluir na marcação</span>
+                <a class="service-action-btn" href="#prices">
+                  <span>Ver preços</span>
                   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M3.5 8h9m0 0-3.2-3.2M12.5 8l-3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
-                </button>
+                </a>
               </div>
             </article>
 
@@ -351,12 +532,12 @@
                   </svg>
                   <span>~1h30–2h</span>
                 </span>
-                <button class="service-action-btn" type="button" data-select-service data-service-id="interior" data-toast="Interior selecionado no formulário" aria-pressed="false">
-                  <span>Incluir na marcação</span>
+                <a class="service-action-btn" href="#prices">
+                  <span>Ver preços</span>
                   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M3.5 8h9m0 0-3.2-3.2M12.5 8l-3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
-                </button>
+                </a>
               </div>
             </article>
 
@@ -385,10 +566,10 @@
                   </svg>
                   <span>~45 min</span>
                 </span>
-                <button class="service-action-btn" type="button" data-select-extra="motor" data-toast="Extra Limpeza de Motor adicionado à marcação" aria-pressed="false">
-                  <span>Incluir na marcação</span>
+                <button class="service-action-btn" type="button" data-select-extra="motor" data-label-default="Adicionar extra +20€" data-label-active="Extra adicionado" aria-pressed="false">
+                  <span class="service-action-label">Adicionar extra +20€</span>
                   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M3.5 8h9m0 0-3.2-3.2M12.5 8l-3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M8 3.5v9M3.5 8h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                 </button>
               </div>
@@ -433,8 +614,8 @@
                   <span>Acabamento premium</span>
                 </li>
               </ul>
-              <button class="btn-select" type="button" data-select-service data-service-id="pack-detail" data-toast="Pack Detail selecionado no formulário" aria-pressed="false">
-                <span class="btn-select-label">Selecionar pack<span class="sr-only"> Pack Detail</span></span>
+              <button class="btn-select" type="button" data-select-service data-service-id="pack-detail" data-label-default="Selecionar pack" data-label-active="Pack selecionado" data-toast="Pack Detail selecionado no formulário" aria-pressed="false">
+                <span class="btn-select-label"><span class="btn-select-text">Selecionar pack</span><span class="sr-only"> Pack Detail</span></span>
                 <svg class="select-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M8 3v10m0 0-3.5-3.5M8 13l3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
@@ -465,8 +646,8 @@
                   <span>Acabamento visual</span>
                 </li>
               </ul>
-              <button class="btn-select" type="button" data-select-service data-service-id="exterior" data-toast="Exterior selecionado no formulário" aria-pressed="false">
-                <span class="btn-select-label">Selecionar serviço<span class="sr-only"> Exterior</span></span>
+              <button class="btn-select" type="button" data-select-service data-service-id="exterior" data-label-default="Selecionar serviço" data-label-active="Serviço selecionado" data-toast="Exterior selecionado no formulário" aria-pressed="false">
+                <span class="btn-select-label"><span class="btn-select-text">Selecionar serviço</span><span class="sr-only"> Exterior</span></span>
                 <svg class="select-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M8 3v10m0 0-3.5-3.5M8 13l3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
@@ -497,8 +678,8 @@
                   <span>Limpeza de superfícies</span>
                 </li>
               </ul>
-              <button class="btn-select" type="button" data-select-service data-service-id="interior" data-toast="Interior selecionado no formulário" aria-pressed="false">
-                <span class="btn-select-label">Selecionar serviço<span class="sr-only"> Interior</span></span>
+              <button class="btn-select" type="button" data-select-service data-service-id="interior" data-label-default="Selecionar serviço" data-label-active="Serviço selecionado" data-toast="Interior selecionado no formulário" aria-pressed="false">
+                <span class="btn-select-label"><span class="btn-select-text">Selecionar serviço</span><span class="sr-only"> Interior</span></span>
                 <svg class="select-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M8 3v10m0 0-3.5-3.5M8 13l3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
@@ -529,8 +710,8 @@
                   <span>Interior <strong class="inline-price">20€</strong></span>
                 </li>
               </ul>
-              <button class="btn-select" type="button" data-select-service data-service-id="manutencao" data-toast="Manutenção Regular selecionada no formulário" aria-pressed="false">
-                <span class="btn-select-label">Selecionar serviço<span class="sr-only"> Manutenção Regular</span></span>
+              <button class="btn-select" type="button" data-select-service data-service-id="manutencao" data-label-default="Selecionar serviço" data-label-active="Serviço selecionado" data-toast="Manutenção Regular selecionada no formulário" aria-pressed="false">
+                <span class="btn-select-label"><span class="btn-select-text">Selecionar serviço</span><span class="sr-only"> Manutenção Regular</span></span>
                 <svg class="select-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M8 3v10m0 0-3.5-3.5M8 13l3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>

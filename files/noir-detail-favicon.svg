@@ -1,17 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="favicon-title">
-  <title id="favicon-title">Noir Detail</title>
-  <circle cx="64" cy="64" r="62" fill="#030301" />
-  <circle cx="64" cy="64" r="57.5" fill="none" stroke="#EE4266" stroke-width="5" />
-  <circle cx="64" cy="64" r="50.5" fill="none" stroke="#FDFFFC" stroke-opacity="0.14" stroke-width="1.5" />
-  <text
-    x="64"
-    y="85"
-    fill="#FDFFFC"
-    font-family="Maven Pro, system-ui, -apple-system, sans-serif"
-    font-size="60"
-    font-weight="900"
-    text-anchor="middle"
-    letter-spacing="-2"
-  >ND</text>
-  <rect x="44" y="96" width="40" height="3.5" rx="1.75" fill="#EE4266" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="fav-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EE4266" />
+      <stop offset="100%" stop-color="#FF597B" />
+    </linearGradient>
+    <clipPath id="fav-tile">
+      <rect width="64" height="64" rx="16" />
+    </clipPath>
+  </defs>
+
+  <rect width="64" height="64" rx="16" fill="#0E0E13" />
+  <g clip-path="url(#fav-tile)">
+    <path d="M0 24L24 0H36L0 36Z" fill="#FDFFFC" fill-opacity="0.06" />
+  </g>
+  <rect x="1.75" y="1.75" width="60.5" height="60.5" rx="14.25" stroke="#EE4266" stroke-opacity="0.65" stroke-width="2.2" />
+
+  <path d="M9.5 16H16L24 34V16H30.5V48H24L16 30V48H9.5Z" fill="#FDFFFC" />
+  <path
+    fill-rule="evenodd"
+    fill="url(#fav-accent)"
+    d="M34.5 20.5L39 16H42.5C50.4 16 54.5 22.3 54.5 32C54.5 41.7 50.4 48 42.5 48H34.5ZM40.8 22.2V41.8H42.3C46.3 41.8 48.2 38 48.2 32C48.2 26 46.3 22.2 42.3 22.2Z"
+  />
 </svg>
