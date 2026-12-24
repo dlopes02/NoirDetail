@@ -1,6 +1,6 @@
 # Noir Detail
 
-Site institucional da Noir Detail (v3.0) para apresentar serviços de limpeza detalhada e detailing premium ao domicílio para automóveis e motociclos.
+Site institucional da Noir Detail para apresentar serviços de limpeza detalhada e detailing premium ao domicílio para automóveis e motociclos.
 
 - Repositório: [github.com/dlopes02/NoirDetail](https://github.com/dlopes02/NoirDetail)
 - Site: `https://noirdetail.pt`
@@ -9,9 +9,9 @@ Site institucional da Noir Detail (v3.0) para apresentar serviços de limpeza de
 
 Página única, moderna e responsiva (360px a 1920px+ com container desktop expandido para `1560px`) que permite:
 
-- Apresentar a marca Noir Detail e as garantias do serviço ao domicílio
-- Explorar fichas técnicas interativas de Exterior, Interior e Motor com etapas incluídas e duração estimada
-- Consultar a tabela de preços e escolher um serviço diretamente nos cartões
+- Apresentar a marca Noir Detail, o estúdio móvel interativo (Auto & Moto) e as garantias do serviço ao domicílio
+- Explorar fichas técnicas de Exterior, Interior e Motor com etapas incluídas, duração estimada e adição direta do extra de Motor
+- Consultar a tabela de preços e selecionar packs ou serviços diretamente nos cartões com sincronização em tempo real
 - Montar a marcação com estimativa indicativa de valor e tempo estimado em tempo real, marca/modelo, zona e preferência de horário
 - Esclarecer dúvidas numa secção de perguntas frequentes
 - Contactar por WhatsApp (incluindo acesso rápido flutuante), Email, Instagram e TikTok
@@ -20,7 +20,7 @@ Página única, moderna e responsiva (360px a 1920px+ com container desktop expa
 
 - **HTML5**: estrutura semântica do site
 - **CSS3**: Design System Dual-Surface com tokens em `:root`, container desktop de `1560px`, animações GPU (`transform`/`opacity`) e suporte a `prefers-reduced-motion`
-- **JavaScript (vanilla)**: barra de progresso de scroll, menu mobile, animações ao scroll, navegação ativa, cartões interativos, estimador de valor/duração, FAQ, toasts, cópia de contactos, botão flutuante WhatsApp e submissão do formulário
+- **JavaScript (vanilla)**: barra de progresso de scroll, menu mobile, animações ao scroll, navegação ativa, spotlight e tilt 3D/parallax no Hero (com alternância Auto/Moto por clique em ecrãs táteis), cartões interativos de serviços/preços, estimador de valor/duração, FAQ, toasts, cópia de contactos, botão flutuante WhatsApp e submissão do formulário
 - **Node.js + Express**: servidor local e backend de validação das marcações (`helmet`, `express-rate-limit`, `nodemailer`, `dotenv`)
 - **Cloudflare Turnstile**: CAPTCHA opcional contra bots (ativo quando as chaves estão definidas)
 
@@ -73,13 +73,14 @@ Se o `index.html` for aberto sem servidor (`file://`), o site continua totalment
 
 Sem SMTP configurado, a opção Email devolve um link `mailto:` aberto diretamente sem criar um separador vazio no navegador.
 
-## Funcionalidades (v3.0)
+## Funcionalidades
 
 ### Página Inicial & Barra de Progresso
 
-- Cabeçalho fixo com barra de progresso de leitura (`.scroll-progress`) animada via `transform: scaleX(...)`
+- Cabeçalho fixo com emblema monograma **ND** em moldura chanfrada e barra de progresso de leitura (`.scroll-progress`) animada via `transform: scaleX(...)`
 - Proposta de valor com 3 níveis de CTA: WhatsApp (primário), Email (secundário) e Ver preços (terciário)
-- Palco automóvel alargado em ecrãs `>= 1200px` (`max-width: 38rem`) com brilho de pintura e reflexo no chão
+- Palco de estúdio 3D interativo (`.hero-stage`) com spotlight, tilt 3D e parallax subtil em desktop (respeitando `prefers-reduced-motion`)
+- Alternância entre **Coupé** e **Mota Desportiva** (no hover em desktop ou por toque/clique em dispositivos táteis) com feixe de brilho na pintura, gotas/enxaguamento, ondulações de água e reflexo invertido no piso molhado
 - Destaque para serviços rápidos desde 30€
 
 ### Faixa de Garantias (`.trust-strip`)
@@ -88,13 +89,14 @@ Sem SMTP configurado, a opção Email devolve um link `mailto:` aberto diretamen
 
 ### Serviços Interativos (`#servicos`)
 
-- Fichas técnicas para **01 Exterior**, **02 Interior** e **03 Motor** com 3 etapas incluídas e badge de duração estimada (`~1h`, `~1h30–2h`, `~45 min`)
-- Ação rápida `Incluir na marcação` em cada cartão: seleciona `exterior` ou `interior` (ou ativa o extra `Limpeza de Motor`), faz scroll suave até `#contacts` e mostra toast de confirmação
+- Fichas técnicas para **01 Exterior**, **02 Interior** e **03 Motor** com 3 etapas incluídas e badge de duração estimada (`~1h`, `1h30–2h`, `~45 min`)
+- Em **Exterior** e **Interior**, ação `Ver preços` com ligação direta à tabela de preços (`#prices`)
+- Em **Motor**, botão toggle `Adicionar extra +20€` / `Extra adicionado` (`aria-pressed`) que ativa ou desativa o extra `Limpeza de Motor` no estimador em tempo real com toast de confirmação
 
 ### Tabela de Preços Interativa
 
-- Pack Detail (75€), Exterior (30€), Interior (45€) e Manutenção Regular (35€)
-- Cada cartão tem um botão `Selecionar pack` / `Selecionar serviço` que sincroniza com o estimador e destaca o cartão ativo
+- Pack Detail (75€), Exterior (30€), Interior (45€) e Manutenção Regular (35€; ou 20€ Exterior / 20€ Interior em separado)
+- Cada cartão tem um botão `Selecionar pack` / `Selecionar serviço` que alterna para estado ativo (`Pack selecionado` / `Serviço selecionado`, `aria-pressed`), destaca o cartão, sincroniza com o estimador e apresenta toast de confirmação
 
 ### Seletor Rápido + Estimador de Valor e Tempo (formulário)
 
@@ -134,7 +136,8 @@ Estética **Dual-Surface** preservada a 100% (`Hero Escuro → Faixa de Garantia
 - **Branco gloss** `#FDFFFC` e pérola `#F5F4F8` nas superfícies claras
 - **Rosa carmim** `#EE4266` (hover `#FF597B`, sobre claro `#C8244C`) como cor de assinatura e `#C8C5CC` como detalhe metálico
 - Container expandido para `1560px` (`--container-pad: clamp(1rem, 3vw, 2.75rem)`) mantendo limites confortáveis de leitura nos blocos de texto
-- Tipografia **Maven Pro** com `tabular-nums` em preços, durações e números
+- Identidade com emblema monograma **ND** e favicon/logo vetoriais dedicados (`noir-detail-logo.svg`, `noir-detail-favicon.svg`)
+- Tipografia **Maven Pro** (pesos estáticos `Regular`, `Medium`, `Bold`, `ExtraBold` e `Black`) com `tabular-nums` em preços, durações e números
 - Menu mobile com `100dvh`, alvos de toque de `44px–48px` e suporte a `env(safe-area-inset-bottom)`
 
 ## Segurança
