@@ -33,13 +33,15 @@ NoirDetail/
 ├── files/
 │   ├── MavenPro-*.ttf (fontes Maven Pro)
 │   ├── noir-detail-favicon.svg
-│   └── noir-detail-logo.svg
+│   ├── noir-detail-logo.svg
+│   └── noir-detail-share.png
 ├── index.html
 ├── style.css
 ├── script.js
 ├── server.js
 ├── package.json
 ├── package-lock.json
+├── .env.example
 ├── .gitignore
 └── README.md
 ```
@@ -51,8 +53,8 @@ NoirDetail/
 Requer Node.js instalado.
 
 1. Instalar dependências: `npm install`
-2. (Opcional) Criar um ficheiro `.env` com as variáveis descritas abaixo
-3. Iniciar o servidor: `npm start`
+2. (Opcional) Copiar `.env.example` para `.env` e ajustar as variáveis descritas abaixo
+3. Iniciar o servidor: `npm start` (ou `npm run dev` com reinício automático via `node --watch`)
 4. Abrir `http://localhost:3000` no navegador
 
 ### Abrir `index.html` diretamente (modo fallback)
